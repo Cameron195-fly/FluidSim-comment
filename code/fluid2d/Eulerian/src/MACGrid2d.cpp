@@ -83,7 +83,7 @@ namespace FluidSimulation
             assert(checkDivergence());
         }
 
-        // 计算 Boussinesq Force
+        // Boussinesq Force
         double MACGrid2d::getBoussinesqForce(const glm::vec2 &pos)
         {
             double temperature = getTemperature(pos);
