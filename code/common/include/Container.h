@@ -11,20 +11,19 @@
 namespace Glb {
 	class Container {
 	public:
-		void resetSize(float x, float y, float z);
-		void draw();
-		void init();
+		void resetSize(float x, float y, float z);  // 重置容器大小
+		void draw();                                // 绘制容器
+		void init();                                // 初始化容器
 
 	private:
+		Shader* shader = NULL;                      // 着色器程序
 
-		Shader* shader = NULL;
+		float x = 1.0f;                            // 容器x轴长度
+		float y = 1.0f;                            // 容器y轴长度 
+		float z = 1.0f;                            // 容器z轴长度
 
-		float x = 1.0f;
-		float y = 1.0f;
-		float z = 1.0f;
-
-		GLuint VBO = 0;
-		GLuint VAO = 0;
+		GLuint VBO = 0;                            // 顶点缓冲对象
+		GLuint VAO = 0;                            // 顶点数组对象
 
 	};
 }

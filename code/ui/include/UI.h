@@ -16,11 +16,12 @@ namespace FluidSimulation
 {
 	using namespace std;
 
+	// UI主类
+	// 负责初始化OpenGL环境并运行整个图形界面系统
 	class UI {
-	private:
 	public:
 		UI();
-		void run();
+		void run();  // 初始化并运行UI主循环
 	};
 }
 

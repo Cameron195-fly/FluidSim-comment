@@ -13,11 +13,13 @@
 
 namespace FluidSimulation {
     namespace Eulerian3d {
+        // 欧拉法流体模拟组件类
+        // 管理MAC网格、求解器和渲染器
         class Eulerian3dComponent : public Glb::Component {
         public:
-            Renderer* renderer;
-            Solver* solver;
-            MACGrid3d* grid;
+            Renderer* renderer;    // 渲染器
+            Solver* solver;        // 求解器
+            MACGrid3d* grid;      // MAC网格
 
             Eulerian3dComponent(char* description, int id) {
                 this->description = description;
@@ -26,13 +28,13 @@ namespace FluidSimulation {
                 solver = NULL;
                 grid = NULL;
             }
-            virtual void shutDown();
-            virtual void init();
-            virtual void simulate();
-            virtual GLuint getRenderedTexture();
+
+            virtual void shutDown();           // 关闭组件,释放资源
+            virtual void init();               // 初始化组件
+            virtual void simulate();           // 执行一步模拟
+            virtual GLuint getRenderedTexture();  // 获取渲染结果
         };
     }
 }
-
 
 #endif

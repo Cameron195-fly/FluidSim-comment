@@ -11,6 +11,7 @@ namespace Glb {
 
 	using namespace boost::numeric;
 
+	// 2Dç½‘æ ¼æ•°æ®åŸºç±»,ç”¨äºå­˜å‚¨å’Œå¤„ç†MACç½‘æ ¼ä¸Šçš„æ ‡é‡åœº
 	class GridData2d
 	{
 	public:
@@ -19,31 +20,32 @@ namespace Glb {
 		virtual ~GridData2d();
 		virtual GridData2d& operator=(const GridData2d& orig);
 
-		// ÓÃÄ¬ÈÏÖµ³õÊ¼»¯Êı¾İ
+		// ç”¨é»˜è®¤å€¼åˆå§‹åŒ–ç½‘æ ¼
 		virtual void initialize(double dfltValue = 0.0);
 
-		// ·µ»Ø£¨i£¬j£©Î»ÖÃÉÏµÄ¿É¸ü¸ÄÊı¾İ
-		// Òò´ËÄã¿ÉÒÔÊ¹ÓÃ GridData2d(i, j) = num À´½øĞĞ¸³Öµ
+		// è®¿é—®(i,j)ä½ç½®ä¸Šçš„å¯æ”¹å˜æ•°æ®
+		// å¯ä»¥ä½¿ç”¨ GridData2d(i, j) = num è¿™æ ·çš„å½¢å¼è¿›è¡Œèµ‹å€¼
 		virtual double& operator()(int i, int j);
 
-		// ¸ù¾İ×ø±ê£¬·µ»Ø²åÖµºóµÃµ½µÄÖµ
-		// ¶ÔÓÚ³¬³ö·¶Î§µÄµã£¬·µ»ØÄ¬ÈÏÖµ
-		virtual double interpolate(const glm::vec2& pt);	// ²åÖµº¯Êı£¬¸ù¾İ¸ø¶¨µÄÊÀ½ç×ø±ê·µ»ØÍø¸ñÊı¾İ
+		// ç»™å®šåæ ‡ï¼Œè¿”å›æ’å€¼å¾—åˆ°çš„å€¼
+		// å¯¹äºè¶…å‡ºèŒƒå›´çš„ç‚¹ï¼Œè¿”å›é»˜è®¤å€¼
+		virtual double interpolate(const glm::vec2& pt);	
 
-		// ·µ»ØÊı¾İ£¬¼´ mData¡£Í¨³£ÓÃÓÚºÍÆäËûublasÀà½øĞĞ²Ù×÷
+		// è®¿é—®æ•°æ®ï¼Œå°†mDataä½œä¸ºublaså‘é‡è¿›è¡Œæ“ä½œ
 		ublas::vector<double>& data();
 
-		// ¸ù¾İÊÀ½ç×ø±ê£¬·µ»Ø¸ÃµãËùÔÚµÄÍø¸ñË÷Òı
+		// ç»™å®šä¸–ç•Œåæ ‡ï¼Œè¿”å›è¯¥ç‚¹æ‰€åœ¨çš„ç½‘æ ¼å•å…ƒ
 		virtual void getCell(const glm::vec2& pt, int& i, int& j);
 
 		virtual glm::vec2 worldToSelf(const glm::vec2& pt) const;
-		double mDfltValue;				// Ä¬ÈÏÖµ£¬ÓÃÓÚ³õÊ¼»¯Êı¾İ
-		glm::vec2 mMax;					// ¶şÎ¬¿Õ¼äÖĞµÄ×î´ó×ø±ê£¬±íÊ¾Íø¸ñµÄ³ß´ç
-		ublas::vector<double> mData;	// ´æ´¢Íø¸ñÊı¾İµÄÒ»Î¬Êı×é
-		float cellSize;
-		int dim[2];
+		double mDfltValue;				// é»˜è®¤å€¼ï¼Œç”¨äºåˆå§‹åŒ–æ•°æ®
+		glm::vec2 mMax;					// äºŒç»´ç©ºé—´ä¸­çš„æœ€å¤§åæ ‡ï¼Œè¡¨ç¤ºç½‘æ ¼çš„å°ºå¯¸
+		ublas::vector<double> mData;	    // å­˜å‚¨ç½‘æ ¼æ•°æ®çš„ä¸€ç»´æ•°ç»„
+		float cellSize;                  // ç½‘æ ¼å•å…ƒå¤§å°
+		int dim[2];                      // ç½‘æ ¼ç»´åº¦
 	};
 
+	// Xæ–¹å‘é€Ÿåº¦åˆ†é‡çš„ç½‘æ ¼æ•°æ®ç±»
 	class GridData2dX : public GridData2d
 	{
 	public:
@@ -54,6 +56,7 @@ namespace Glb {
 		virtual glm::vec2 worldToSelf(const glm::vec2& pt) const;
 	};
 
+	// Yæ–¹å‘é€Ÿåº¦åˆ†é‡çš„ç½‘æ ¼æ•°æ®ç±»
 	class GridData2dY : public GridData2d
 	{
 	public:
@@ -64,6 +67,7 @@ namespace Glb {
 		virtual glm::vec2 worldToSelf(const glm::vec2& pt) const;
 	};
 
+	// ä½¿ç”¨ä¸‰æ¬¡æ’å€¼çš„ç½‘æ ¼æ•°æ®ç±»
 	class CubicGridData2d : public GridData2d
 	{
 	public:
@@ -73,7 +77,7 @@ namespace Glb {
 		virtual double interpolate(const glm::vec2& pt);
 
 	protected:
-
+		// ä¸‰æ¬¡æ’å€¼è¾…åŠ©å‡½æ•°
 		double cubic(double q1, double q2, double q3, double q4, double t);
 		double interpX(int i, int j, double fracty, double fractx);
 		double interpY(int i, int j, double fracty);

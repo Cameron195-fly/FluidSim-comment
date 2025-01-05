@@ -14,12 +14,14 @@ namespace FluidSimulation
 {
     namespace Lagrangian2d
     {
+        // 拉格朗日法流体模拟组件类
+        // 管理粒子系统、求解器和渲染器
         class Lagrangian2dComponent : public Glb::Component
         {
         public:
-            Renderer *renderer;
-            Solver *solver;
-            ParticleSystem2d *ps;
+            Renderer *renderer;        // 渲染器
+            Solver *solver;            // 求解器
+            ParticleSystem2d *ps;      // 粒子系统
 
             Lagrangian2dComponent(char *description, int id)
             {
@@ -29,10 +31,11 @@ namespace FluidSimulation
                 solver = NULL;
                 ps = NULL;
             }
-            virtual void shutDown();
-            virtual void init();
-            virtual void simulate();
-            virtual GLuint getRenderedTexture();
+
+            virtual void shutDown();           // 关闭组件,释放资源
+            virtual void init();               // 初始化组件
+            virtual void simulate();           // 执行一步模拟
+            virtual GLuint getRenderedTexture();  // 获取渲染结果
         };
     }
 }

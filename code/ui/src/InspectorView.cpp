@@ -4,30 +4,36 @@ namespace FluidSimulation
 {
 	InspectorView::InspectorView()
 	{
-
+		// 默认构造函数
 	}
 
 	InspectorView::InspectorView(GLFWwindow *window)
 	{
+		// 保存窗口指针并初始化
 		this->window = window;
 		showID = false;
 	}
 
 	void InspectorView::display()
 	{
+		// 创建检视器窗口
 		ImGui::Begin("Inspector", NULL, ImGuiWindowFlags_NoCollapse);
 
+		// 设置UI样式
 		ImGui::PushItemWidth(200);
 		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(20.0f, 7.0f));
 
+		// 显示模拟方法选择下拉框
 		ImGui::Text("Simulation Method:");
 		if (ImGui::BeginCombo("methods", Manager::getInstance().getMethod() == NULL ? NULL : Manager::getInstance().getMethod()->description))
 		{
+			// 列出所有可用的模拟方法
 			for (int i = 0; i < methodComponents.size(); i++)
 			{
 				bool is_selected = (Manager::getInstance().getMethod() == methodComponents[i]);
 				if (ImGui::Selectable(methodComponents[i]->description, is_selected))
 				{
+					// 切换模拟方法
 					if (Manager::getInstance().getMethod() != methodComponents[i])
 					{
 						if (Manager::getInstance().getMethod() != NULL)
@@ -45,6 +51,7 @@ namespace FluidSimulation
 			ImGui::EndCombo();
 		}
 
+		// 显示控制按钮
 		ImGui::SetNextItemWidth(300);
 		if (ImGui::Button(simulating ? "Stop" : "Continue"))
 		{

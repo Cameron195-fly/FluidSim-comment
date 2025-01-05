@@ -4,13 +4,13 @@
 
 #include <glfw3.h>
 
-// ÓÃÓÚ×éÖ¯Á£×Ó/Íø¸ñÏµÍ³¡¢äÖÈ¾Æ÷¡¢Çó½âÆ÷
+// åŸºç±»ï¼Œç”¨äºç»„ç»‡æµä½“/ç²’å­ç³»ç»Ÿå’Œæ¸²æŸ“ç»„ä»¶
 
 namespace Glb {
 	class Component {
 	public:
-		int id;
-		char* description;
+		int id;                  // ç»„ä»¶ID
+		char* description;       // ç»„ä»¶æè¿°
 
 		Component() {
 			id = -1;
@@ -21,10 +21,10 @@ namespace Glb {
 			this->description = description;
 		}
 
-		virtual void shutDown() = 0;
-		virtual void init() = 0;
-		virtual void simulate() = 0;
-		virtual GLuint getRenderedTexture() = 0;
+		virtual void shutDown() = 0;     // å…³é—­ç»„ä»¶
+		virtual void init() = 0;         // åˆå§‹åŒ–ç»„ä»¶
+		virtual void simulate() = 0;     // æ¨¡æ‹Ÿè®¡ç®—
+		virtual GLuint getRenderedTexture() = 0;  // è·å–æ¸²æŸ“çš„çº¹ç†
 	};
 }
 

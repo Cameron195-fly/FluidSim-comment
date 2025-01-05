@@ -6,7 +6,7 @@ namespace FluidSimulation
 {
 	namespace Eulerian3d
 	{
-
+		// 顶点数据定义
 		float vertices[]{
 			// position		  //texcood   //color
 			0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
@@ -14,12 +14,15 @@ namespace FluidSimulation
 			0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f,
 			0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f};
 
+		// 索引数据定义
 		unsigned int indices[] = {
 			0, 1, 2, // first triangle
 			0, 2, 3	 // second triangle
 		};
 
+		// XY平面顶点数据
 		float verticesXY[] = {
+			// position        // texcoord
 			0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 			1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
 			1.0f, 1.0f, 0.0f, 1.0f, 1.0f,
@@ -27,7 +30,9 @@ namespace FluidSimulation
 			0.0f, 1.0f, 0.0f, 0.0f, 1.0f,
 			0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
 
+		// YZ平面顶点数据
 		float verticesYZ[] = {
+			// position        // texcoord
 			0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 			0.0f, 1.0f, 0.0f, 1.0f, 0.0f,
 			0.0f, 1.0f, 1.0f, 1.0f, 1.0f,
@@ -35,7 +40,9 @@ namespace FluidSimulation
 			0.0f, 0.0f, 1.0f, 0.0f, 1.0f,
 			0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
 
+		// XZ平面顶点数据
 		float verticesXZ[] = {
+			// position        // texcoord
 			0.0f, 0.0f, 0.0f, 1.0f, 0.0f,
 			1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
 			1.0f, 0.0f, 1.0f, 0.0f, 1.0f,
@@ -45,6 +52,7 @@ namespace FluidSimulation
 
 		void Renderer::resetVertices(float x, float y, float z)
 		{
+			// 根据给定坐标重置各平面的顶点位置
 			for (int i = 0; i < 30; i += 5) {
 				if (verticesXY[i] != 0)verticesXY[i] = x;
 				if (verticesXY[i+1] != 0)verticesXY[i+1] = y;
@@ -163,31 +171,19 @@ namespace FluidSimulation
 
 		void Renderer::draw()
 		{
+			// 绑定帧缓冲并设置渲染状态
 			glBindFramebuffer(GL_FRAMEBUFFER, FBO);
-
-			glClearColor(0.05f, 0.05f, 0.05f, 1.0f);
+			glClearColor(0.3f, 0.3f, 0.3f, 1.0f);
+			glEnable(GL_DEPTH_TEST);
+			glDepthFunc(GL_LEQUAL);
 			glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
-			if (Eulerian3dPara::oneSheet)
-			{
-				drawOneSheet();
-			}
-			else
-			{
-				if (Eulerian3dPara::xySheetsON)
-				{
-					drawXYSheets();
-				}
-				if (Eulerian3dPara::yzSheetsON)
-				{
-					drawYZSheets();
-				}
-				if (Eulerian3dPara::xzSheetsON)
-				{
-					drawXZSheets();
-				}
-			}
-			container->draw();
+			// 绘制三个方向的切片
+			drawXYSheets();
+			drawYZSheets();
+			drawXZSheets();
+
+			// 解绑帧缓冲
 			glBindFramebuffer(GL_FRAMEBUFFER, 0);
 		}
 

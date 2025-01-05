@@ -7,16 +7,16 @@
 
 namespace Glb {
 
+    // æ—¥å¿—è®°å½•å™¨ç±»,ç”¨äºè®°å½•å’Œç®¡ç†ç³»ç»Ÿæ—¥å¿—
     class Logger {
     public:
-
+        // å•ä¾‹æ¨¡å¼è·å–å®ä¾‹
         static Logger& getInstance() {
             static Logger instance;
             return instance;
         }
 
-
-        // Ìí¼ÓÒ»ÌõÈÕÖ¾ÏûÏ¢µ½»º³åÇø
+        // æ·»åŠ ä¸€æ¡æ—¥å¿—ä¿¡æ¯åˆ°ç¼“å†²åŒº
         void addLog(const std::string& message) {
             std::time_t now = std::time(nullptr);
             std::tm* localTime = std::localtime(&now);
@@ -26,11 +26,12 @@ namespace Glb {
             logBuffer.push_back(timeString + message);
         }
 
-        // Çå¿ÕÈÕÖ¾»º³åÇø
+        // æ¸…ç©ºæ—¥å¿—ç¼“å†²åŒº
         void clearLog() {
             logBuffer.clear();
         }
 
+        // è·å–æ—¥å¿—ç¼“å†²åŒº
         std::vector<std::string>& getLog() {
             return logBuffer;
         }
@@ -42,7 +43,7 @@ namespace Glb {
         Logger(const Logger&) = delete;
         Logger& operator=(const Logger&) = delete;
 
-        std::vector<std::string> logBuffer; // ÈÕÖ¾»º³åÇø
+        std::vector<std::string> logBuffer; // æ—¥å¿—ç¼“å†²åŒº
     };
 
 }

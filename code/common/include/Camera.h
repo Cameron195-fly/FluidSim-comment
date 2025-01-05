@@ -74,10 +74,10 @@ namespace Glb {
         glm::vec3 mWorldUp;                                 //上方向向量
 
 
-        float aspect;
-        float nearPlane;
-        float farPlane;
-        float fovyDeg;
+        float aspect;                                       //视口宽高比
+        float nearPlane;                                    //近平面距离
+        float farPlane;                                     //远平面距离
+        float fovyDeg;                                      //垂直视角
 
     };
 }

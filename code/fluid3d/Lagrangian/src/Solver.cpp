@@ -7,19 +7,19 @@ namespace FluidSimulation
 	{
 		Solver::Solver(ParticleSystem3d &ps) : mPs(ps)
 		{
+			// 构造函数,保存粒子系统引用
 		}
 
 		void Solver::solve()
 		{
-			// TODO
-			// Solves the fluid simulation by performing some steps, which may include:
-			// 1. compute density 
-			// 2. compute press
-			// 3. compute accleration
-			// 4. update velocity and position
-			// 5. check boundary
-			// 6. update block id
-			// ...
+			// TODO: 实现基于粒子的三维流体求解
+			// 主要步骤包括:
+			// 1. 计算密度
+			// 2. 计算压力
+			// 3. 计算加速度
+			// 4. 更新速度和位置
+			// 5. 边界检查
+			// 6. 更新块ID
 		}
 	}
 }

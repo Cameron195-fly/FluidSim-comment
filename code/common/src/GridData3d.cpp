@@ -3,7 +3,7 @@
 
 namespace Glb
 {
-
+    // 构造函数,初始化默认值和网格尺寸
     GridData3d::GridData3d() : mDfltValue(0.0), mMax(0.0, 0.0, 0.0), cellSize(Eulerian3dPara::theCellSize3d)
     {
         dim[0] = Eulerian3dPara::theDim3d[0];
@@ -11,6 +11,7 @@ namespace Glb
         dim[2] = Eulerian3dPara::theDim3d[2];
     }
 
+    // 拷贝构造函数
     GridData3d::GridData3d(const GridData3d &orig) : mDfltValue(orig.mDfltValue)
     {
         mData = orig.mData;
@@ -25,262 +26,200 @@ namespace Glb
     {
     }
 
+    // 赋值运算符重载
+    GridData3d &GridData3d::operator=(const GridData3d &orig)
+    {
+        if (this != &orig)
+        {
+            mDfltValue = orig.mDfltValue;
+            mData = orig.mData;
+            mMax = orig.mMax;
+            cellSize = orig.cellSize;
+            dim[0] = orig.dim[0];
+            dim[1] = orig.dim[1];
+            dim[2] = orig.dim[2];
+        }
+        return *this;
+    }
+
+    // 用默认值初始化网格数据
+    void GridData3d::initialize(double dfltValue)
+    {
+        mDfltValue = dfltValue;
+        mData.resize(dim[0] * dim[1] * dim[2]);
+        for (int i = 0; i < mData.size(); i++)
+        {
+            mData[i] = mDfltValue;
+        }
+        mMax[0] = dim[0] * cellSize;
+        mMax[1] = dim[1] * cellSize;
+        mMax[2] = dim[2] * cellSize;
+    }
+
+    // 访问指定位置的数据
+    double &GridData3d::operator()(int i, int j, int k)
+    {
+        return mData[i + j * dim[0] + k * dim[0] * dim[1]];
+    }
+
+    // 获取数据数组的引用
     ublas::vector<double> &GridData3d::data()
     {
         return mData;
     }
 
-    GridData3d &GridData3d::operator=(const GridData3d &orig)
-    {
-        if (this == &orig)
-        {
-            return *this;
-        }
-        mData = orig.mData;
-        mMax = orig.mMax;
-        cellSize = orig.cellSize;
-        dim[0] = orig.dim[0];
-        dim[1] = orig.dim[1];
-        dim[2] = orig.dim[2];
-        return *this;
-    }
-
-    void GridData3d::initialize(double dfltValue)
-    {
-        mDfltValue = dfltValue;
-        mMax[0] = cellSize * dim[0];
-        mMax[1] = cellSize * dim[1];
-        mMax[2] = cellSize * dim[2];
-        mData.resize(dim[0] * dim[1] * dim[2], false);
-        std::fill(mData.begin(), mData.end(), mDfltValue);
-    }
-
-    double &GridData3d::operator()(int i, int j, int k)
-    {
-        static double dflt = 0;
-        dflt = mDfltValue;
-
-        if (i < 0 || j < 0 || k < 0 ||
-            i > dim[0] - 1 ||
-            j > dim[1] - 1 ||
-            k > dim[2] - 1)
-            return dflt;
-
-        int col = i;
-        int row = k * dim[0];
-        int stack = j * dim[0] * dim[2];
-
-        return mData(col + row + stack);
-    }
-
+    // 将世界坐标转换为网格坐标
     void GridData3d::getCell(const glm::vec3 &pt, int &i, int &j, int &k)
     {
-        glm::vec3 pos = worldToSelf(pt);
-        i = (int)(pos[0] / cellSize);
-        j = (int)(pos[1] / cellSize);
-        k = (int)(pos[2] / cellSize);
+        i = (int)(pt[0] / cellSize);
+        j = (int)(pt[1] / cellSize);
+        k = (int)(pt[2] / cellSize);
     }
 
+    // 将世界坐标转换为网格内部坐标
+    glm::vec3 GridData3d::worldToSelf(const glm::vec3 &pt) const
+    {
+        return pt;
+    }
+
+    // 对给定位置进行插值计算
     double GridData3d::interpolate(const glm::vec3 &pt)
     {
         glm::vec3 pos = worldToSelf(pt);
+        if (pos[0] < 0 || pos[1] < 0 || pos[2] < 0 || pos[0] > mMax[0] || pos[1] > mMax[1] || pos[2] > mMax[2])
+            return mDfltValue;
 
         int i = (int)(pos[0] / cellSize);
         int j = (int)(pos[1] / cellSize);
         int k = (int)(pos[2] / cellSize);
 
-        double scale = 1.0 / cellSize;
-        double fractx = scale * (pos[0] - i * cellSize);
-        double fracty = scale * (pos[1] - j * cellSize);
-        double fractz = scale * (pos[2] - k * cellSize);
+        // 三线性插值
+        float x = (pos[0] / cellSize);
+        float y = (pos[1] / cellSize);
+        float z = (pos[2] / cellSize);
 
-        assert(fractx < 1.0 && fractx >= 0);
-        assert(fracty < 1.0 && fracty >= 0);
-        assert(fractz < 1.0 && fractz >= 0);
+        float s1 = x - i;
+        float t1 = y - j;
+        float u1 = z - k;
+        float s0 = 1.0 - s1;
+        float t0 = 1.0 - t1;
+        float u0 = 1.0 - u1;
 
-        double tmp1 = (*this)(i, j, k);
-        double tmp2 = (*this)(i, j + 1, k);
-        double tmp3 = (*this)(i + 1, j, k);
-        double tmp4 = (*this)(i + 1, j + 1, k);
+        double tmp = u0 * (s0 * t0 * (*this)(i, j, k) + s0 * t1 * (*this)(i, j + 1, k) + s1 * t0 * (*this)(i + 1, j, k) + s1 * t1 * (*this)(i + 1, j + 1, k)) +
+                    u1 * (s0 * t0 * (*this)(i, j, k + 1) + s0 * t1 * (*this)(i, j + 1, k + 1) + s1 * t0 * (*this)(i + 1, j, k + 1) + s1 * t1 * (*this)(i + 1, j + 1, k + 1));
 
-        double tmp5 = (*this)(i, j, k + 1);
-        double tmp6 = (*this)(i, j + 1, k + 1);
-        double tmp7 = (*this)(i + 1, j, k + 1);
-        double tmp8 = (*this)(i + 1, j + 1, k + 1);
-
-        double tmp12 = LERP(tmp1, tmp2, fracty);
-        double tmp34 = LERP(tmp3, tmp4, fracty);
-
-        double tmp56 = LERP(tmp5, tmp6, fracty);
-        double tmp78 = LERP(tmp7, tmp8, fracty);
-
-        double tmp1234 = LERP(tmp12, tmp34, fractx);
-        double tmp5678 = LERP(tmp56, tmp78, fractx);
-
-        double tmp = LERP(tmp1234, tmp5678, fractz);
         return tmp;
     }
 
-    glm::vec3 GridData3d::worldToSelf(const glm::vec3 &pt) const
-    {
-        glm::vec3 out;
-        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
-        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
-        out[2] = min(max(0.0, pt[2] - cellSize * 0.5), mMax[2]);
-        return out;
-    }
-
+    // X方向速度网格的构造函数
     GridData3dX::GridData3dX() : GridData3d()
     {
+        dim[0]++;
     }
 
     GridData3dX::~GridData3dX()
     {
     }
 
+    // 初始化X方向速度网格
     void GridData3dX::initialize(double dfltValue)
     {
-        GridData3d::initialize(dfltValue);
-        mMax[0] = cellSize * (dim[0] + 1);
-        mMax[1] = cellSize * dim[1];
-        mMax[2] = cellSize * dim[2];
-        mData.resize((dim[0] + 1) * dim[1] * dim[2], false);
-        std::fill(mData.begin(), mData.end(), mDfltValue);
+        mDfltValue = dfltValue;
+        mData.resize((dim[0]) * dim[1] * dim[2]);
+        for (int i = 0; i < mData.size(); i++)
+        {
+            mData[i] = mDfltValue;
+        }
+        mMax[0] = dim[0] * cellSize;
+        mMax[1] = dim[1] * cellSize;
+        mMax[2] = dim[2] * cellSize;
     }
 
+    // 访问X方向速度网格的指定位置
     double &GridData3dX::operator()(int i, int j, int k)
     {
-        static double dflt = 0;
-        dflt = mDfltValue; // Protect against setting the default value
-
-        if (i < 0 || i > dim[0])
-            return dflt;
-
-        if (j < 0)
-            j = 0;
-        if (j > dim[1] - 1)
-            j = dim[1] - 1;
-        if (k < 0)
-            k = 0;
-        if (k > dim[2] - 1)
-            k = dim[2] - 1;
-
-        int col = i;
-        int row = k * (dim[0] + 1);
-        int stack = j * (dim[0] + 1) * dim[2];
-        return mData(stack + row + col);
+        return mData[i + j * (dim[0]) + k * (dim[0]) * dim[1]];
     }
 
+    // 将世界坐标转换为X方向速度网格坐标
     glm::vec3 GridData3dX::worldToSelf(const glm::vec3 &pt) const
     {
-        glm::vec3 out;
-        out[0] = min(max(0.0, pt[0]), mMax[0]);
-        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
-        out[2] = min(max(0.0, pt[2] - cellSize * 0.5), mMax[2]);
-        return out;
+        return pt + glm::vec3(-cellSize / 2.0, 0.0, 0.0);
     }
 
+    // Y方向速度网格的构造函数
     GridData3dY::GridData3dY() : GridData3d()
     {
+        dim[1]++;
     }
 
     GridData3dY::~GridData3dY()
     {
     }
 
+    // 初始化Y方向速度网格
     void GridData3dY::initialize(double dfltValue)
     {
-        GridData3d::initialize(dfltValue);
-        mMax[0] = cellSize * dim[0];
-        mMax[1] = cellSize * (dim[1] + 1);
-        mMax[2] = cellSize * dim[2];
-        mData.resize(dim[0] * (dim[1] + 1) * dim[2], false);
-        std::fill(mData.begin(), mData.end(), mDfltValue);
+        mDfltValue = dfltValue;
+        mData.resize(dim[0] * (dim[1]) * dim[2]);
+        for (int i = 0; i < mData.size(); i++)
+        {
+            mData[i] = mDfltValue;
+        }
+        mMax[0] = dim[0] * cellSize;
+        mMax[1] = dim[1] * cellSize;
+        mMax[2] = dim[2] * cellSize;
     }
 
+    // 访问Y方向速度网格的指定位置
     double &GridData3dY::operator()(int i, int j, int k)
     {
-        static double dflt = 0;
-        dflt = mDfltValue;
-
-        if (j < 0 || j > dim[1])
-            return dflt;
-
-        if (i < 0)
-            i = 0;
-        if (i > dim[0] - 1)
-            i = dim[0] - 1;
-        if (k < 0)
-            k = 0;
-        if (k > dim[2] - 1)
-            k = dim[2] - 1;
-
-        int col = i;
-        int row = k * dim[0];
-        int stack = j * dim[0] * dim[2];
-        return mData(stack + row + col);
+        return mData[i + j * dim[0] + k * dim[0] * (dim[1])];
     }
 
+    // 将世界坐标转换为Y方向速度网格坐标
     glm::vec3 GridData3dY::worldToSelf(const glm::vec3 &pt) const
     {
-        glm::vec3 out;
-        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
-        out[1] = min(max(0.0, pt[1]), mMax[1]);
-        out[2] = min(max(0.0, pt[2] - cellSize * 0.5), mMax[2]);
-        return out;
+        return pt + glm::vec3(0.0, -cellSize / 2.0, 0.0);
     }
 
+    // Z方向速度网格的构造函数
     GridData3dZ::GridData3dZ() : GridData3d()
     {
+        dim[2]++;
     }
 
     GridData3dZ::~GridData3dZ()
     {
     }
 
+    // 初始化Z方向速度网格
     void GridData3dZ::initialize(double dfltValue)
     {
-        GridData3d::initialize(dfltValue);
-        mMax[0] = cellSize * dim[0];
-        mMax[1] = cellSize * dim[1];
-        mMax[2] = cellSize * (dim[2] + 1);
-        mData.resize(dim[0] * dim[1] * (dim[2] + 1), false);
-        std::fill(mData.begin(), mData.end(), mDfltValue);
+        mDfltValue = dfltValue;
+        mData.resize(dim[0] * dim[1] * (dim[2]));
+        for (int i = 0; i < mData.size(); i++)
+        {
+            mData[i] = mDfltValue;
+        }
+        mMax[0] = dim[0] * cellSize;
+        mMax[1] = dim[1] * cellSize;
+        mMax[2] = dim[2] * cellSize;
     }
 
+    // 访问Z方向速度网格的指定位置
     double &GridData3dZ::operator()(int i, int j, int k)
     {
-        static double dflt = 0;
-        dflt = mDfltValue;
-
-        if (k < 0 || k > dim[2])
-            return dflt;
-
-        if (i < 0)
-            i = 0;
-        if (i > dim[0] - 1)
-            i = dim[0] - 1;
-        if (j < 0)
-            j = 0;
-        if (j > dim[1] - 1)
-            j = dim[1] - 1;
-
-        int col = i;
-        int row = k * dim[0];
-        int stack = j * dim[0] * (dim[2] + 1);
-
-        return mData(stack + row + col);
+        return mData[i + j * dim[0] + k * dim[0] * dim[1]];
     }
 
+    // 将世界坐标转换为Z方向速度网格坐标
     glm::vec3 GridData3dZ::worldToSelf(const glm::vec3 &pt) const
     {
-        glm::vec3 out;
-        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
-        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
-        out[2] = min(max(0.0, pt[2]), mMax[2]);
-        return out;
+        return pt + glm::vec3(0.0, 0.0, -cellSize / 2.0);
     }
 
+    // 三次插值网格的构造函数
     CubicGridData3d::CubicGridData3d() : GridData3d()
     {
     }
@@ -293,48 +232,50 @@ namespace Glb
     {
     }
 
+    // 三次插值辅助函数
     double CubicGridData3d::cubic(double q1, double q2, double q3, double q4, double t)
     {
-        double deltaq = q3 - q2;
-        double d1 = (q3 - q1) * 0.5;
-        double d2 = (q4 - q2) * 0.5;
+        double t2 = t * t;
+        double t3 = t2 * t;
 
-        if (deltaq > 0.0001)
-        {
-            d1 = d1 > 0 ? d1 : 0.0;
-            d2 = d2 > 0 ? d2 : 0.0;
-        }
-        else if (deltaq < 0.0001)
-        {
-            d1 = d1 < 0 ? d1 : 0.0;
-            d2 = d2 < 0 ? d2 : 0.0;
-        }
+        double c1 = 2 * t3 - 3 * t2 + 1;
+        double c2 = -2 * t3 + 3 * t2;
+        double c3 = t3 - 2 * t2 + t;
+        double c4 = t3 - t2;
 
-        double tmp = q2 + d1 * t + (3 * deltaq - 2 * d1 - d2) * t * t + (-2 * deltaq + d1 + d2) * t * t * t;
-        return tmp;
+        return (c1 * q2 + c2 * q3 + c3 * (q3 - q1) + c4 * (q4 - q2));
     }
 
-    double CubicGridData3d::interpY(int i, int j, int k, double fracty)
-    {
-        double tmp1 = (*this)(i, j - 1 < 0 ? j : j - 1, k);
-        double tmp2 = (*this)(i, j, k);
-        double tmp3 = (*this)(i, j + 1, k);
-        double tmp4 = (*this)(i, j + 2, k);
-        return cubic(tmp1, tmp2, tmp3, tmp4, fracty);
-    }
-
+    // X方向的三次插值
     double CubicGridData3d::interpX(int i, int j, int k, double fracty, double fractx)
     {
         double tmp1 = interpY(i - 1 < 0 ? i : i - 1, j, k, fracty);
         double tmp2 = interpY(i, j, k, fracty);
         double tmp3 = interpY(i + 1, j, k, fracty);
         double tmp4 = interpY(i + 2, j, k, fracty);
-        return cubic(tmp1, tmp2, tmp3, tmp4, fractx);
+
+        double tmp = cubic(tmp1, tmp2, tmp3, tmp4, fractx);
+        return tmp;
     }
 
+    // Y方向的三次插值
+    double CubicGridData3d::interpY(int i, int j, int k, double fracty)
+    {
+        double tmp1 = (*this)(i, j - 1 < 0 ? j : j - 1, k);
+        double tmp2 = (*this)(i, j, k);
+        double tmp3 = (*this)(i, j + 1, k);
+        double tmp4 = (*this)(i, j + 2, k);
+
+        double tmp = cubic(tmp1, tmp2, tmp3, tmp4, fracty);
+        return tmp;
+    }
+
+    // 对给定位置进行三次插值计算
     double CubicGridData3d::interpolate(const glm::vec3 &pt)
     {
         glm::vec3 pos = worldToSelf(pt);
+        if (pos[0] < 0 || pos[1] < 0 || pos[2] < 0 || pos[0] > mMax[0] || pos[1] > mMax[1] || pos[2] > mMax[2])
+            return mDfltValue;
 
         int i = (int)(pos[0] / cellSize);
         int j = (int)(pos[1] / cellSize);
