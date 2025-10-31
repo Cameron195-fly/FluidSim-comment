@@ -10,28 +10,38 @@
 
 
 namespace Glb {
+    /**
+     * ç›¸æœºç±»
+     * ç®¡ç†ç›¸æœºçš„è§†è§’ã€ä½ç½®å’ŒæŠ•å½±å‚æ•°
+     */
     class Camera {
     public:
-
+        /**
+         * è·å–ç›¸æœºå•ä¾‹å®ä¾‹
+         * @return ç›¸æœºå®ä¾‹å¼•ç”¨
+         */
         static Camera& getInstance() {
             static Camera instance;
             return instance;
         }
 
-        void ProcessMove(glm::vec2 offset);                 //´¦ÀíÏà»úÒÆ¶¯
-        void ProcessRotate(glm::vec2 offset);               //´¦ÀíÏà»úĞı×ª
-        void ProcessScale(float offset);                    //´¦ÀíÏà»úËõ·Å
+        void ProcessMove(glm::vec2 offset);                 //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½
+        void ProcessRotate(glm::vec2 offset);               //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ª
+        void ProcessScale(float offset);                    //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-        glm::mat4 GetView();                                //»ñÈ¡ÊÓÍ¼¾ØÕó
-        glm::mat4 GetProjection();                          //»ñÈ¡Í¶Ó°¾ØÕó
-        glm::vec3 GetUp();                                  //»ñÈ¡Ïà»úÉÏ·½ÏòÁ¿
-        glm::vec3 GetRight();                               //»ñÈ¡Ïà»úÓÒ·½ÏòÁ¿
-        glm::vec3 GetFront();                               //»ñÈ¡Ïà»úÇ°·½ÏòÁ¿
+        glm::mat4 GetView();                                //ï¿½ï¿½È¡ï¿½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½
+        glm::mat4 GetProjection();                          //ï¿½ï¿½È¡Í¶Ó°ï¿½ï¿½ï¿½ï¿½
+        glm::vec3 GetUp();                                  //ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½
+        glm::vec3 GetRight();                               //ï¿½ï¿½È¡ï¿½ï¿½ï¿½ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½
+        glm::vec3 GetFront();                               //ï¿½ï¿½È¡ï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         glm::vec3 GetPosition();
 
-        void UpdateView();                                  //¸üĞÂÊÓÍ¼¾ØÕó
+        void UpdateView();                                  //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½ï¿½ï¿½
 
     private:
+        /**
+         * æ„é€ å‡½æ•°ï¼ˆç§æœ‰ï¼Œå•ä¾‹æ¨¡å¼ï¼‰
+         */
         Camera() {
             
             mSensitiveYaw = 0.1;            
@@ -57,27 +67,27 @@ namespace Glb {
         Camera& operator=(const Camera&) = delete;
 
     public:
-        float_t mYaw;                                     //Ïà»úÆ«º½½Ç
-        float_t mPitch;                                   //Ïà»ú¸©Ñö½Ç
+        float_t mYaw;                                     //ï¿½ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½
+        float_t mPitch;                                   //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-        float_t mSensitiveYaw = 0.1;                        //Ïà»úÆ«º½½ÇÁéÃô¶È
-        float_t mSensitivePitch = 0.1;                      //Ïà»ú¸©Ñö½ÇÁéÃô¶È
-        float_t mSensitiveX = 0.001;                        //Ïà»úÒÆ¶¯ÁéÃô¶È
-        float_t mSensitiveY = 0.001;                        //Ïà»úÒÆ¶¯ÁéÃô¶È
-        float_t mSensitiveFront = 0.05;                     //Ïà»úËõ·ÅÁéÃô¶È
+        float_t mSensitiveYaw = 0.1;                        //ï¿½ï¿½ï¿½Æ«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        float_t mSensitivePitch = 0.1;                      //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        float_t mSensitiveX = 0.001;                        //ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        float_t mSensitiveY = 0.001;                        //ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        float_t mSensitiveFront = 0.05;                     //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-        glm::vec3 mPosition;                                //Ïà»úÎ»ÖÃ
+        glm::vec3 mPosition;                                //ï¿½ï¿½ï¿½Î»ï¿½ï¿½
         
-        glm::vec3 mRight;                                   //Ïà»úÓÒ·½ÏòÏòÁ¿
-        glm::vec3 mUp;                                      //Ïà»úÉÏ·½ÏòÏòÁ¿
-        glm::vec3 mFront;                                   //Ïà»úÇ°·½ÏòÏòÁ¿
-        glm::vec3 mWorldUp;                                 //ÉÏ·½ÏòÏòÁ¿
+        glm::vec3 mRight;                                   //ï¿½ï¿½ï¿½ï¿½Ò·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        glm::vec3 mUp;                                      //ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        glm::vec3 mFront;                                   //ï¿½ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+        glm::vec3 mWorldUp;                                 //ï¿½Ï·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 
-        float aspect;                                       //ÊÓ¿Ú¿í¸ß±È
-        float nearPlane;                                    //½üÆ½Ãæ¾àÀë
-        float farPlane;                                     //Ô¶Æ½Ãæ¾àÀë
-        float fovyDeg;                                      //´¹Ö±ÊÓ½Ç
+        float aspect;                                       //ï¿½Ó¿Ú¿ï¿½ï¿½ß±ï¿½
+        float nearPlane;                                    //ï¿½ï¿½Æ½ï¿½ï¿½ï¿½ï¿½ï¿½
+        float farPlane;                                     //Ô¶Æ½ï¿½ï¿½ï¿½ï¿½ï¿½
+        float fovyDeg;                                      //ï¿½ï¿½Ö±ï¿½Ó½ï¿½
 
     };
 }

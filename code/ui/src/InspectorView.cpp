@@ -1,12 +1,24 @@
+/**
+ * InspectorView.cpp: 检视器视图实现文件
+ * 显示和编辑流体模拟参数
+ */
+
 #include "InspectorView.h"
 
 namespace FluidSimulation
 {
+	/**
+	 * 默认构造函数
+	 */
 	InspectorView::InspectorView()
 	{
 		// 默认构造函数
 	}
 
+	/**
+	 * 构造函数
+	 * @param window GLFW窗口
+	 */
 	InspectorView::InspectorView(GLFWwindow *window)
 	{
 		// 保存窗口指针并初始化
@@ -14,6 +26,10 @@ namespace FluidSimulation
 		showID = false;
 	}
 
+	/**
+	 * 显示检视器视图
+	 * 显示模拟方法选择、控制按钮和参数编辑界面
+	 */
 	void InspectorView::display()
 	{
 		// 创建检视器窗口

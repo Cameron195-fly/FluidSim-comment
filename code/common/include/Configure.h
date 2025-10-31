@@ -1,3 +1,8 @@
+/**
+ * Configure.h: 系统配置文件
+ * 定义系统的各种配置参数和全局变量
+ */
+
 #pragma once
 #ifndef __CONFIGURE_H__
 #define __CONFIGURE_H__
@@ -8,7 +13,12 @@
 #include <vector>
 #include "glm/glm.hpp"
 
-// 线性插值宏定义
+/**
+ * 线性插值宏
+ * @param a 起始值
+ * @param b 结束值
+ * @param t 插值参数 [0,1]
+ */
 #define LERP(a, b, t) (1 - t) * a + t *b
 
 #ifndef __MINMAX_DEFINED
@@ -16,154 +26,187 @@
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #endif
 
-// 渲染相关参数
+// 渲染分辨率
 extern int imageWidth;      // 渲染图像宽度
 extern int imageHeight;     // 渲染图像高度
 
+// 窗口尺寸
 extern int windowWidth;     // 窗口宽度
 extern int windowHeight;    // 窗口高度
 
+// UI设置
 extern float fontSize;      // 字体大小
 
-extern bool simulating;     // 是否正在模拟
+// 仿真状态
+extern bool simulating;     // 是否正在仿真
 
+/**
+ * 2D欧拉方法参数命名空间
+ * 包含2D欧拉流体仿真的所有配置参数
+ */
 namespace Eulerian2dPara
 {
-    // 烟雾源结构体
+    /**
+     * 烟雾源结构体
+     * 定义烟雾源的初始位置、速度、密度和温度
+     */
     struct SourceSmoke {
-        glm::ivec2 position = glm::ivec2(0);    // 源位置
-        glm::vec2 velocity = glm::vec2(0.0f);   // 初始速度
-        float density = 0.0f;                    // 密度
-        float temp = 0.0f;                       // 温度
+        glm::ivec2 position = glm::ivec2(0);
+        glm::vec2 velocity = glm::vec2(0.0f);
+        float density = 0.0f;
+        float temp = 0.0f;
     };
 
-    extern int theDim2d[];                       // 网格维度
-    extern std::vector<SourceSmoke> source;      // 烟雾源列表
-    extern float theCellSize2d;                  // 网格单元大小
-    extern bool addSolid;                        // 是否添加固体边界
+    extern int theDim2d[];
+    extern std::vector<SourceSmoke> source;
+    extern float theCellSize2d;
+    extern bool addSolid;
 
-    extern float dt;                             // 时间步长
+    extern float dt;
 
-    extern float contrast;                       // 渲染对比度
-    extern int drawModel;                        // 渲染模式
-    extern int gridNum;                          // 网格数量
+    extern float contrast;
+    extern int drawModel;
+    extern int gridNum;
 
-    extern float airDensity;                     // 空气密度
-    extern float ambientTemp;                    // 环境温度
-    extern float boussinesqAlpha;                // Boussinesq力系数alpha
-    extern float boussinesqBeta;                 // Boussinesq力系数beta
-    extern float vorticityConst;                 // 涡量常数
+
+    extern float airDensity;
+    extern float ambientTemp;
+    extern float boussinesqAlpha;
+    extern float boussinesqBeta;
+    extern float vorticityConst;
 }
 
+/**
+ * 3D欧拉方法参数命名空间
+ * 包含3D欧拉流体仿真的所有配置参数
+ */
 namespace Eulerian3dPara
 {
-    // 烟雾源结构体
+    /**
+     * 烟雾源结构体
+     * 定义烟雾源的初始位置、速度、密度和温度
+     */
     struct SourceSmoke {
-        glm::ivec3 position = glm::ivec3(0);    // 源位置
-        glm::vec3 velocity = glm::vec3(0.0f);   // 初始速度
-        float density = 0.0f;                    // 密度
-        float temp = 0.0f;                       // 温度
+        glm::ivec3 position = glm::ivec3(0);
+        glm::vec3 velocity = glm::vec3(0.0f);
+        float density = 0.0f;
+        float temp = 0.0f;
     };
 
-    extern int theDim3d[];                       // 网格维度
-    extern float theCellSize3d;                  // 网格单元大小
-    extern std::vector<SourceSmoke> source;      // 烟雾源列表
-    extern bool addSolid;                        // 是否添加固体边界
+    extern int theDim3d[];
+    extern float theCellSize3d;
+    extern std::vector<SourceSmoke> source;
+    extern bool addSolid;
 
-    extern float contrast;                       // 渲染对比度
-    extern bool oneSheet;                        // 是否只显示单层
-    extern float distanceX;                      // X轴切片位置
-    extern float distanceY;                      // Y轴切片位置
-    extern float distanceZ;                      // Z轴切片位置
-    extern bool xySheetsON;                      // 是否显示XY平面切片
-    extern bool yzSheetsON;                      // 是否显示YZ平面切片
-    extern bool xzSheetsON;                      // 是否显示XZ平面切片
-    extern int drawModel;                        // 渲染模式
-    extern int gridNumX;                         // X轴网格数
-    extern int gridNumY;                         // Y轴网格数
-    extern int gridNumZ;                         // Z轴网格数
-    extern int xySheetsNum;                      // XY平面切片数量
-    extern int yzSheetsNum;                      // YZ平面切片数量
-    extern int xzSheetsNum;                      // XZ平面切片数量
+    extern float contrast;
+    extern bool oneSheet;
+    extern float distanceX;
+    extern float distanceY;
+    extern float distanceZ;
+    extern bool xySheetsON;
+    extern bool yzSheetsON;
+    extern bool xzSheetsON;
+    extern int xySheetsNum;
+    extern int yzSheetsNum;
+    extern int xzSheetsNum;
+    extern int drawModel;
+    extern int gridNumX;
+    extern int gridNumY;
+    extern int gridNumZ;
 
-    extern float dt;                             // 时间步长
+    extern float dt;
 
-    extern float airDensity;                     // 空气密度
-    extern float ambientTemp;                    // 环境温度
-    extern float boussinesqAlpha;                // Boussinesq力系数alpha
-    extern float boussinesqBeta;                 // Boussinesq力系数beta
-    extern float vorticityConst;                 // 涡量常数
+    extern float airDensity;
+    extern float ambientTemp;
+    extern float boussinesqAlpha;
+    extern float boussinesqBeta;
+    extern float vorticityConst;
 
 }
 
+/**
+ * 2D拉格朗日方法参数命名空间
+ * 包含2D拉格朗日流体仿真的所有配置参数
+ */
 namespace Lagrangian2dPara
 {
-    // 流体块结构体
+    /**
+     * 流体块结构体
+     * 定义初始流体块的位置、大小、初始速度和粒子间距
+     */
     struct FluidBlock {
-        glm::vec2 lowerCorner = glm::vec2(0.0f, 0.0f);   // 左下角坐标
-        glm::vec2 upperCorner = glm::vec2(0.0f, 0.0f);   // 右上角坐标
-        glm::vec2 initVel = glm::vec2(0.0f, 0.0f);       // 初始速度
-        float particleSpace = 0.02f;                      // 粒子间距
+        glm::vec2 lowerCorner = glm::vec2(0.0f, 0.0f);
+        glm::vec2 upperCorner = glm::vec2(0.0f, 0.0f);
+        glm::vec2 initVel = glm::vec2(0.0f, 0.0f);
+        float particleSpace = 0.02f;
     };
 
-    extern float scale;                          // 缩放系数
-    extern std::vector<FluidBlock> fluidBlocks;  // 流体块列表
+    extern float scale;
+    extern std::vector<FluidBlock> fluidBlocks;
 
-    extern float dt;                             // 时间步长
-    extern int substep;                          // 子步数
-    extern float maxVelocity;                    // 最大速度
-    extern float velocityAttenuation;            // 速度衰减系数
-    extern float eps;                            // 边界处理误差
+    extern float dt;
+    extern int substep;
+    extern float maxVelocity;
+    extern float velocityAttenuation;
+    extern float eps;
 
-    extern float supportRadius;                  // 支持半径
-    extern float particleRadius;                 // 粒子半径
-    extern float particleDiameter;               // 粒子直径
-    extern float gravityX;                       // X方向重力
-    extern float gravityY;                       // Y方向重力
-    extern float density;                        // 密度
-    extern float stiffness;                      // 刚度
-    extern float exponent;                       // 压力指数
-    extern float viscosity;                      // 粘度
+    extern float supportRadius;
+    extern float particleRadius;
+    extern float particleDiameter;
+    extern float gravityX;
+    extern float gravityY;
+    extern float density;
+    extern float stiffness;
+    extern float exponent;
+    extern float viscosity;
 }
 
+/**
+ * 3D拉格朗日方法参数命名空间
+ * 包含3D拉格朗日流体仿真的所有配置参数
+ */
 namespace Lagrangian3dPara
 {
-    // 流体块结构体
+    /**
+     * 流体块结构体
+     * 定义初始流体块的位置、大小、初始速度和粒子间距
+     */
     struct FluidBlock {
-        glm::vec3 lowerCorner = glm::vec3(0.0f, 0.0f, 0.0f);   // 左下前角坐标
-        glm::vec3 upperCorner = glm::vec3(0.0f, 0.0f, 0.0f);   // 右上后角坐标
-        glm::vec3 initVel = glm::vec3(0.0f, 0.0f, 0.0f);       // 初始速度
-        float particleSpace = 0.02f;                            // 粒子间距
+        glm::vec3 lowerCorner = glm::vec3(0.0f, 0.0f, 0.0f);
+        glm::vec3 upperCorner = glm::vec3(0.0f, 0.0f, 0.0f);
+        glm::vec3 initVel = glm::vec3(0.0f, 0.0f, 0.0f);
+        float particleSpace = 0.02f;
     };
 
-    extern float scale;                          // 缩放系数
-    extern std::vector<FluidBlock> fluidBlocks;  // 流体块列表
+    extern float scale;
+    extern std::vector<FluidBlock> fluidBlocks;
 
-    extern float dt;                             // 时间步长
-    extern int substep;                          // 子步数
-    extern float maxVelocity;                    // 最大速度
-    extern float velocityAttenuation;            // 速度衰减系数
-    extern float eps;                            // 边界处理误差
 
-    extern float supportRadius;                  // 支持半径
-    extern float particleRadius;                 // 粒子半径
-    extern float particleDiameter;               // 粒子直径
+    extern float dt;
+    extern int substep;
+    extern float maxVelocity;
+    extern float velocityAttenuation;
+    extern float eps;
 
-    extern float gravityX;                       // X方向重力
-    extern float gravityY;                       // Y方向重力
-    extern float gravityZ;                       // Z方向重力
+    extern float supportRadius;
+    extern float particleRadius;
+    extern float particleDiameter;
 
-    extern float density;                        // 密度
-    extern float stiffness;                      // 刚度
-    extern float exponent;                       // 压力指数
-    extern float viscosity;                      // 粘度
+    extern float gravityX;
+    extern float gravityY;
+    extern float gravityZ;
+
+    extern float density;
+    extern float stiffness;
+    extern float exponent;
+    extern float viscosity;
 }
 
 // 资源路径
-extern std::string shaderPath;                   // 着色器文件路径
-extern std::string picturePath;                  // 图片文件路径
+extern std::string shaderPath;      // 着色器文件路径
+extern std::string picturePath;      // 图片文件路径
 
-// 组件列表
-extern std::vector<Glb::Component *> methodComponents;
+// 组件管理
+extern std::vector<Glb::Component *> methodComponents;  // 所有方法组件的列表
 
-#endif
+#endif // !__CONFIGURE_H__

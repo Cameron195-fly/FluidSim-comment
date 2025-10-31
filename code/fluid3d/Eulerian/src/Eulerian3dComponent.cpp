@@ -1,7 +1,15 @@
+/**
+ * Eulerian3dComponent.cpp: 3D欧拉流体组件实现文件
+ * 实现组件的初始化、仿真和渲染功能
+ */
+
 #include "Eulerian3dComponent.h"
 
 namespace FluidSimulation {
     namespace Eulerian3d {
+        /**
+         * 关闭组件，释放资源
+         */
         void Eulerian3dComponent::shutDown() {
             // 释放所有组件资源
             delete renderer, solver, grid;
@@ -10,6 +18,10 @@ namespace FluidSimulation {
             grid = NULL;
         }
 
+        /**
+         * 初始化组件
+         * 创建MAC网格、渲染器和求解器
+         */
         void Eulerian3dComponent::init() {
             // 如果组件已存在则先释放
             if (renderer != NULL || solver != NULL || grid != NULL) {

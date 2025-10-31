@@ -1,3 +1,8 @@
+/**
+ * UI.h: 用户界面主类头文件
+ * 定义UI系统的主入口类
+ */
+
 #pragma once
 #ifndef __UI_H__
 #define __UI_H__
@@ -16,12 +21,23 @@ namespace FluidSimulation
 {
 	using namespace std;
 
-	// UI主类
-	// 负责初始化OpenGL环境并运行整个图形界面系统
+	/**
+	 * UI主类
+	 * 负责初始化和管理整个UI系统，包括GLFW窗口和ImGui
+	 */
 	class UI {
+	private:
 	public:
+		/**
+		 * 构造函数
+		 */
 		UI();
-		void run();  // 初始化并运行UI主循环
+		
+		/**
+		 * 运行UI主循环
+		 * 初始化窗口、ImGui，并进入主渲染循环
+		 */
+		void run();
 	};
 }
 

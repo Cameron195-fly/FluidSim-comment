@@ -1,15 +1,31 @@
+/**
+ * ProjectView.cpp: 项目视图实现文件
+ * 显示系统日志信息
+ */
+
 #include "ProjectView.h"
 
 namespace FluidSimulation {
+	/**
+	 * 默认构造函数
+	 */
 	ProjectView::ProjectView() {
 		// 默认构造函数
 	}
 
+	/**
+	 * 构造函数
+	 * @param window GLFW窗口
+	 */
 	ProjectView::ProjectView(GLFWwindow* window) {
 		// 保存窗口指针
 		this->window = window;
 	}
 
+	/**
+	 * 显示项目视图
+	 * 显示所有系统日志消息
+	 */
 	void ProjectView::display() {
 		// 创建项目视图窗口
 		ImGui::Begin("Project", NULL, ImGuiWindowFlags_NoCollapse);

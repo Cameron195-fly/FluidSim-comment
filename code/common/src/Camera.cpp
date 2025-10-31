@@ -1,8 +1,17 @@
+/**
+ * Camera.cpp: 相机类实现文件
+ * 实现相机的移动、旋转、缩放和矩阵计算
+ */
+
 #include "Camera.h"
 #include <iostream>
 
 namespace Glb {
 
+    /**
+     * 处理相机移动
+     * @param offset 鼠标移动偏移量
+     */
     void Camera::ProcessMove(glm::vec2 offset) {
         // 根据偏移量移动相机位置
         mPosition -= offset.x * mSensitiveX * mRight;  // 左右移动
@@ -10,6 +19,10 @@ namespace Glb {
         UpdateView();
     }
 
+    /**
+     * 处理相机旋转
+     * @param offset 鼠标移动偏移量
+     */
     void Camera::ProcessRotate(glm::vec2 offset) {
         // 处理相机旋转
         // 更新偏航角,并保持在0-360度之间
@@ -19,6 +32,10 @@ namespace Glb {
         UpdateView();
     }
 
+    /**
+     * 处理相机缩放（前后移动）
+     * @param offset 滚轮偏移量
+     */
     void Camera::ProcessScale(float offset) {
         // 处理相机缩放(前后移动)
         mPosition += offset * mSensitiveFront * mFront;
@@ -55,6 +72,10 @@ namespace Glb {
         return mPosition;
     }
 
+    /**
+     * 更新视图矩阵
+     * 根据当前偏航角和俯仰角重新计算方向向量
+     */
     void Camera::UpdateView() {
         // 更新相机的方向向量
         // 计算前方向向量

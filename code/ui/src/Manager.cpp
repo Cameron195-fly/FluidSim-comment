@@ -1,8 +1,17 @@
+/**
+ * Manager.cpp: UI管理器实现文件
+ * 实现UI系统的管理和视图显示
+ */
+
 #include "Manager.h"
 
 namespace FluidSimulation
 {
-
+    /**
+     * 初始化管理器
+     * 创建所有视图并注册流体模拟组件
+     * @param window GLFW窗口
+     */
     void Manager::init(GLFWwindow* window) {
         // 保存窗口指针
         this->window = window;
@@ -21,6 +30,10 @@ namespace FluidSimulation
         // TODO(optional): 添加更多模拟方法
     }
 
+    /**
+     * 显示所有视图
+     * 设置停靠空间并显示场景视图、检视器视图和项目视图
+     */
 	void Manager::displayViews() {
         // 设置停靠空间标志
         ImGuiDockNodeFlags dockspace_flags = ImGuiDockNodeFlags_None;
@@ -39,6 +52,10 @@ namespace FluidSimulation
         projectView->display();
 	}
 
+    /**
+     * 显示工具栏
+     * TODO: 实现工具栏功能
+     */
     void Manager::displayToolBar() {
         // TODO: 实现工具栏
     }

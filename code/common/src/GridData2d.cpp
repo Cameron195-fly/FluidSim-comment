@@ -3,14 +3,13 @@
 
 namespace Glb
 {
-    // 构造函数,初始化默认值和网格尺寸
+
     GridData2d::GridData2d() : mDfltValue(0.0), mMax(0.0, 0.0), cellSize(Eulerian2dPara::theCellSize2d)
     {
         dim[0] = Eulerian2dPara::theDim2d[0];
         dim[1] = Eulerian2dPara::theDim2d[1];
     }
 
-    // 拷贝构造函数
     GridData2d::GridData2d(const GridData2d &orig) : mDfltValue(orig.mDfltValue)
     {
         mData = orig.mData;
@@ -24,154 +23,179 @@ namespace Glb
     {
     }
 
-    // 赋值运算符重载
-    GridData2d &GridData2d::operator=(const GridData2d &orig)
-    {
-        if (this != &orig)
-        {
-            mDfltValue = orig.mDfltValue;
-            mData = orig.mData;
-            mMax = orig.mMax;
-            cellSize = orig.cellSize;
-            dim[0] = orig.dim[0];
-            dim[1] = orig.dim[1];
-        }
-        return *this;
-    }
-
-    // 用默认值初始化网格数据
-    void GridData2d::initialize(double dfltValue)
-    {
-        mDfltValue = dfltValue;
-        mData.resize(dim[0] * dim[1]);
-        for (int i = 0; i < mData.size(); i++)
-        {
-            mData[i] = mDfltValue;
-        }
-        mMax[0] = dim[0] * cellSize;
-        mMax[1] = dim[1] * cellSize;
-    }
-
-    // 访问指定位置的数据
-    double &GridData2d::operator()(int i, int j)
-    {
-        return mData[i + j * dim[0]];
-    }
-
-    // 获取数据数组的引用
     ublas::vector<double> &GridData2d::data()
     {
         return mData;
     }
 
-    // 将世界坐标转换为网格坐标
+    GridData2d &GridData2d::operator=(const GridData2d &orig)
+    {
+        if (this == &orig)
+        {
+            return *this;
+        }
+        mData = orig.mData;
+        mMax = orig.mMax;
+        cellSize = orig.cellSize;
+        dim[0] = orig.dim[0];
+        dim[1] = orig.dim[1];
+        return *this;
+    }
+
+    void GridData2d::initialize(double dfltValue)
+    {
+        mDfltValue = dfltValue;
+        mMax[0] = cellSize * dim[0];
+        mMax[1] = cellSize * dim[1];
+        mData.resize(dim[0] * dim[1], false);
+        std::fill(mData.begin(), mData.end(), mDfltValue);
+    }
+
+    double &GridData2d::operator()(int i, int j)
+    {
+        static double dflt = 0;
+        dflt = mDfltValue; // HACK: Protect against setting the default value
+
+        if (i < 0 || j < 0 ||
+            i > dim[0] - 1 ||
+            j > dim[1] - 1)
+            return dflt;
+
+        int col = i;
+        int row = j * dim[0];
+
+        return mData(col + row);
+    }
+
     void GridData2d::getCell(const glm::vec2 &pt, int &i, int &j)
     {
-        i = (int)(pt[0] / cellSize);
-        j = (int)(pt[1] / cellSize);
+        glm::vec2 pos = worldToSelf(pt);
+        i = (int)(pos[0] / cellSize);
+        j = (int)(pos[1] / cellSize);
     }
 
-    // 将世界坐标转换为网格内部坐标
-    glm::vec2 GridData2d::worldToSelf(const glm::vec2 &pt) const
-    {
-        return pt;
-    }
-
-    // 对给定位置进行插值计算
     double GridData2d::interpolate(const glm::vec2 &pt)
     {
         glm::vec2 pos = worldToSelf(pt);
-        if (pos[0] < 0 || pos[1] < 0 || pos[0] > mMax[0] || pos[1] > mMax[1])
-            return mDfltValue;
 
         int i = (int)(pos[0] / cellSize);
         int j = (int)(pos[1] / cellSize);
 
-        // 线性插值
-        float x = (pos[0] / cellSize);
-        float y = (pos[1] / cellSize);
+        double scale = 1.0 / cellSize;
+        double fractx = scale * (pos[0] - i * cellSize);
+        double fracty = scale * (pos[1] - j * cellSize);
 
-        float s1 = x - i;
-        float t1 = y - j;
-        float s0 = 1.0 - s1;
-        float t0 = 1.0 - t1;
+        assert(fractx < 1.0 && fractx >= 0);
+        assert(fracty < 1.0 && fracty >= 0);
 
-        double tmp = s0 * t0 * (*this)(i, j) + s0 * t1 * (*this)(i, j + 1) + s1 * t0 * (*this)(i + 1, j) + s1 * t1 * (*this)(i + 1, j + 1);
+        double tmp1 = (*this)(i, j);
+        double tmp2 = (*this)(i, j + 1);
+        double tmp3 = (*this)(i + 1, j);
+        double tmp4 = (*this)(i + 1, j + 1);
 
+        double tmp12 = LERP(tmp1, tmp2, fracty);
+        double tmp34 = LERP(tmp3, tmp4, fracty);
+
+        double tmp = LERP(tmp12, tmp34, fractx);
         return tmp;
     }
 
-    // X方向速度网格的构造函数
+    glm::vec2 GridData2d::worldToSelf(const glm::vec2 &pt) const
+    {
+        glm::vec2 out;
+        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
+        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
+        return out;
+    }
+
     GridData2dX::GridData2dX() : GridData2d()
     {
-        dim[0]++;
     }
 
     GridData2dX::~GridData2dX()
     {
     }
 
-    // 初始化X方向速度网格
     void GridData2dX::initialize(double dfltValue)
     {
-        mDfltValue = dfltValue;
-        mData.resize((dim[0]) * dim[1]);
-        for (int i = 0; i < mData.size(); i++)
-        {
-            mData[i] = mDfltValue;
-        }
-        mMax[0] = dim[0] * cellSize;
-        mMax[1] = dim[1] * cellSize;
+        GridData2d::initialize(dfltValue);
+        mMax[0] = cellSize * (dim[0] + 1); // plus one
+        mMax[1] = cellSize * dim[1];
+        mData.resize((dim[0] + 1) * dim[1], false);
+        std::fill(mData.begin(), mData.end(), mDfltValue);
     }
 
-    // 访问X方向速度网格的指定位置
     double &GridData2dX::operator()(int i, int j)
     {
-        return mData[i + j * (dim[0])];
+        static double dflt = 0;
+        dflt = mDfltValue;
+
+        if (i < 0 || i > dim[0])
+            return dflt;
+
+        if (j < 0)
+            j = 0;
+        if (j > dim[1] - 1)
+            j = dim[1] - 1;
+
+        int col = i;
+        int row = j * (dim[0] + 1);
+
+        return mData(row + col);
     }
 
-    // 将世界坐标转换为X方向速度网格坐标
     glm::vec2 GridData2dX::worldToSelf(const glm::vec2 &pt) const
     {
-        return pt + glm::vec2(-cellSize / 2.0, 0.0);
+        glm::vec2 out;
+        out[0] = min(max(0.0, pt[0]), mMax[0]);
+        out[1] = min(max(0.0, pt[1] - cellSize * 0.5), mMax[1]);
+        return out;
     }
 
-    // Y方向速度网格的构造函数
     GridData2dY::GridData2dY() : GridData2d()
     {
-        dim[1]++;
     }
 
     GridData2dY::~GridData2dY()
     {
     }
 
-    // 初始化Y方向速度网格
     void GridData2dY::initialize(double dfltValue)
     {
-        mDfltValue = dfltValue;
-        mData.resize(dim[0] * (dim[1]));
-        for (int i = 0; i < mData.size(); i++)
-        {
-            mData[i] = mDfltValue;
-        }
-        mMax[0] = dim[0] * cellSize;
-        mMax[1] = dim[1] * cellSize;
+        GridData2d::initialize(dfltValue);
+        mMax[0] = cellSize * dim[0];
+        mMax[1] = cellSize * (dim[1] + 1);
+        mData.resize(dim[0] * (dim[1] + 1), false);
+        std::fill(mData.begin(), mData.end(), mDfltValue);
     }
 
-    // 访问Y方向速度网格的指定位置
     double &GridData2dY::operator()(int i, int j)
     {
-        return mData[i + j * dim[0]];
+        static double dflt = 0;
+        dflt = mDfltValue; // Protect against setting the default value
+
+        if (j < 0 || j > dim[1])
+            return dflt;
+
+        if (i < 0)
+            i = 0;
+        if (i > dim[0] - 1)
+            i = dim[0] - 1;
+
+        int col = i;
+        int row = j * dim[0];
+
+        return mData(row + col);
     }
 
-    // 将世界坐标转换为Y方向速度网格坐标
     glm::vec2 GridData2dY::worldToSelf(const glm::vec2 &pt) const
     {
-        return pt + glm::vec2(0.0, -cellSize / 2.0);
+        glm::vec2 out;
+        out[0] = min(max(0.0, pt[0] - cellSize * 0.5), mMax[0]);
+        out[1] = min(max(0.0, pt[1]), mMax[1]);
+        return out;
     }
 
-    // 三次插值网格的构造函数
     CubicGridData2d::CubicGridData2d() : GridData2d()
     {
     }
@@ -184,50 +208,50 @@ namespace Glb
     {
     }
 
-    // 三次插值辅助函数
     double CubicGridData2d::cubic(double q1, double q2, double q3, double q4, double t)
     {
-        double t2 = t * t;
-        double t3 = t2 * t;
+        double deltaq = q3 - q2;
+        double d1 = (q3 - q1) * 0.5;
+        double d2 = (q4 - q2) * 0.5;
 
-        double c1 = 2 * t3 - 3 * t2 + 1;
-        double c2 = -2 * t3 + 3 * t2;
-        double c3 = t3 - 2 * t2 + t;
-        double c4 = t3 - t2;
+        // Force monotonic: if d1/d2 differ in sign to deltaq, make it zero
+        if (deltaq > 0.0001)
+        {
+            d1 = d1 > 0 ? d1 : 0.0;
+            d2 = d2 > 0 ? d2 : 0.0;
+        }
+        else if (deltaq < 0.0001)
+        {
+            d1 = d1 < 0 ? d1 : 0.0;
+            d2 = d2 < 0 ? d2 : 0.0;
+        }
 
-        return (c1 * q2 + c2 * q3 + c3 * (q3 - q1) + c4 * (q4 - q2));
-    }
-
-    // X方向的三次插值
-    double CubicGridData2d::interpX(int i, int j, double fracty, double fractx)
-    {
-        double tmp1 = interpY(i - 1 < 0 ? i : i - 1, j, fracty);
-        double tmp2 = interpY(i, j, fracty);
-        double tmp3 = interpY(i + 1, j, fracty);
-        double tmp4 = interpY(i + 2, j, fracty);
-
-        double tmp = cubic(tmp1, tmp2, tmp3, tmp4, fractx);
+        double tmp = q2 + d1 * t + (3 * deltaq - 2 * d1 - d2) * t * t + (-2 * deltaq + d1 + d2) * t * t * t;
         return tmp;
     }
 
-    // Y方向的三次插值
     double CubicGridData2d::interpY(int i, int j, double fracty)
     {
         double tmp1 = (*this)(i, j - 1 < 0 ? j : j - 1);
         double tmp2 = (*this)(i, j);
         double tmp3 = (*this)(i, j + 1);
         double tmp4 = (*this)(i, j + 2);
-
-        double tmp = cubic(tmp1, tmp2, tmp3, tmp4, fracty);
-        return tmp;
+        return cubic(tmp1, tmp2, tmp3, tmp4, fracty);
     }
 
-    // 对给定位置进行三次插值计算
+    double CubicGridData2d::interpX(int i, int j, double fracty, double fractx)
+    {
+        double tmp1 = interpY(i - 1 < 0 ? i : i - 1, j, fracty); // hack
+        double tmp2 = interpY(i, j, fracty);
+        double tmp3 = interpY(i + 1, j, fracty);
+        double tmp4 = interpY(i + 2, j, fracty);
+        return cubic(tmp1, tmp2, tmp3, tmp4, fractx);
+    }
+
     double CubicGridData2d::interpolate(const glm::vec2 &pt)
     {
+        // Bicubic Interpolation
         glm::vec2 pos = worldToSelf(pt);
-        if (pos[0] < 0 || pos[1] < 0 || pos[0] > mMax[0] || pos[1] > mMax[1])
-            return mDfltValue;
 
         int i = (int)(pos[0] / cellSize);
         int j = (int)(pos[1] / cellSize);
@@ -241,5 +265,21 @@ namespace Glb
 
         double tmp = interpX(i, j, fracty, fractx);
         return tmp;
+
+        // Bilinear Interpolation
+        /*
+        float x = (pos[0] / theCellSize2d);
+        float y = (pos[1] / theCellSize2d);
+
+        i = (int)(x);
+        j = (int)(y);
+
+        float s1 = x - i; float t1 = y - j;
+        float s0 = 1.0 - s1; float t0 = 1.0 - t1;
+
+        double tmp = s0 * t0 * (*this)(i, j) + s0 * t1 * (*this)(i, j + 1) + s1 * t0 * (*this)(i + 1, j) + s1 * t1 * (*this)(i + 1, j + 1);
+
+        return tmp;
+        */
     }
 }

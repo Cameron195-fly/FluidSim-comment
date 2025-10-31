@@ -1,3 +1,8 @@
+/**
+ * Solver.h: 3D欧拉流体求解器头文件
+ * 定义流体仿真求解器类
+ */
+
 #pragma once
 #ifndef __EULERIAN_3D_SOLVER_H__
 #define __EULERIAN_3D_SOLVER_H__
@@ -9,19 +14,29 @@ namespace FluidSimulation
 {
 	namespace Eulerian3d
 	{
-		// 欧拉法流体求解器类
-		// 负责求解三维流体动力学方程
+		/**
+		 * 求解器类
+		 * 实现基于MAC网格的3D欧拉流体仿真算法
+		 */
 		class Solver
 		{
 		public:
+			/**
+			 * 构造函数
+			 * @param grid MAC网格引用
+			 */
 			Solver(MACGrid3d &grid);
 
-			void solve();                         // 求解流体方程
+			/**
+			 * 执行一步仿真计算
+			 * 包含速度更新、压力求解等步骤
+			 */
+			void solve();
 
-		private:
-			MACGrid3d &mGrid;                    // MAC网格引用
+		protected:
+			MACGrid3d &mGrid;  // MAC网格引用
 		};
 	}
 }
 
-#endif
+#endif // !__EULERIAN_3D_SOLVER_H__

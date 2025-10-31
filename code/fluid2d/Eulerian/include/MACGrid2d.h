@@ -1,93 +1,120 @@
-#pragma once
-#ifndef __MAC_GRID_2D_H__
-#define __MAC_GRID_2D_H__
+/**
+ * MACGrid2d.h: 2D MAC网格头文件
+ * 定义基于MAC（Marker-And-Cell）格式的2D网格数据结构
+ */
 
+#pragma once
+#ifndef __MACGRID_2D_H__
+#define __MACGRID_2D_H__
+
+#include <windows.h>
 #include <glm/glm.hpp>
 #include "GridData2d.h"
-#include "Logger.h"
+#include <Logger.h>
 
 namespace FluidSimulation
 {
     namespace Eulerian2d
     {
-        // MAC(Marker-And-Cell)网格类
-        // 用于存储和处理流体模拟中的各种场
+        /**
+         * MAC网格类
+         * 存储流体的速度、密度、温度等物理量
+         * MAC格式：速度分量存储在网格面中心，标量存储在网格单元中心
+         */
         class MACGrid2d
         {
         public:
-            // 网格方向枚举
-            enum Direction
-            {
-                X = 0,
-                Y = 1
-            };
-
             MACGrid2d();
+            ~MACGrid2d();
             MACGrid2d(const MACGrid2d &orig);
-            virtual ~MACGrid2d();
-
             MACGrid2d &operator=(const MACGrid2d &orig);
 
-            void initialize();                     // 初始化网格
-            void reset();                         // 重置所有场
-            void createSolids();                  // 创建固体边界
-            void updateSources();                 // 更新烟雾源
+            void reset();
 
-            // 获取各种场的值
-            double getBoussinesqForce(const glm::vec2 &pos);  // 获取浮力
-            glm::vec2 getVelocity(const glm::vec2 &pt);      // 获取速度
-            double getVelocityX(const glm::vec2 &pt);        // 获取X方向速度
-            double getVelocityY(const glm::vec2 &pt);        // 获取Y方向速度
-            double getTemperature(const glm::vec2 &pt);      // 获取温度
-            double getDensity(const glm::vec2 &pt);          // 获取密度
+            glm::vec4 getRenderColor(int i, int j);
+            glm::vec4 getRenderColor(const glm::vec2 &pt);
 
-            // 散度相关函数
-            double getDivergence(int i, int j);              // 计算散度
-            double checkDivergence(int i, int j);            // 检查散度
-            bool checkDivergence();                          // 检查整个网格的散度
+            // Setup
+            void initialize();
+            void createSolids();
+            void updateSources();
 
-            // 半拉格朗日追踪
+            // advect
             glm::vec2 semiLagrangian(const glm::vec2 &pt, double dt);
 
-            // 固体边界相关函数
-            bool inSolid(const glm::vec2 &pt);                      // 检查点是否在固体内
-            bool inSolid(const glm::vec2 &pt, int &i, int &j);     // 检查点是否在固体内并返回网格索引
-            int isSolidCell(int i, int j);                         // 检查单元格是否是固体
-            int isSolidFace(int i, int j, Direction d);            // 检查面是否是固体边界
-            int numSolidCells();                                   // 统计固体单元格数量
+            // get value
+            glm::vec2 getVelocity(const glm::vec2 &pt);
+            double getVelocityX(const glm::vec2 &pt);
+            double getVelocityY(const glm::vec2 &pt);
+            double getTemperature(const glm::vec2 &pt);
+            double getDensity(const glm::vec2 &pt);
 
-            // 网格操作辅助函数
-            bool isNeighbor(int i0, int j0, int i1, int j1);      // 检查两个单元格是否相邻
-            double getPressureCoeffBetweenCells(int i, int j, int pi, int pj);  // 获取压力系数
-            bool isValid(int i, int j, Direction d);               // 检查索引是否有效
-            int getIndex(int i, int j);                           // 获取一维索引
-            void getCell(int index, int &i, int &j);              // 从一维索引获取网格坐标
+            enum Direction
+            {
+                X,
+                Y
+            };
 
-            // 获取网格点坐标
-            glm::vec2 getCenter(int i, int j);                    // 获取中心点坐标
-            glm::vec2 getLeft(int i, int j);                      // 获取左边界点坐标
-            glm::vec2 getRight(int i, int j);                     // 获取右边界点坐标
-            glm::vec2 getTop(int i, int j);                       // 获取上边界点坐标
-            glm::vec2 getBottom(int i, int j);                    // 获取下边界点坐标
+            // get point
+            glm::vec2 getCenter(int i, int j);
+            glm::vec2 getLeft(int i, int j);
+            glm::vec2 getRight(int i, int j);
+            glm::vec2 getTop(int i, int j);
+            glm::vec2 getBottom(int i, int j);
 
-            // 渲染相关函数
-            glm::vec4 getRenderColor(int i, int j);               // 获取渲染颜色
-            glm::vec4 getRenderColor(const glm::vec2 &pt);        // 获取渲染颜色
+            void getCell(int index, int &i, int &j);
+            int getIndex(int i, int j);
+            bool isNeighbor(int i0, int j0, int i1, int j1);
+            bool isValid(int i, int j, Direction d);
 
-        public:
-            GridData2dX mU;       // X方向速度场
-            GridData2dY mV;       // Y方向速度场
-            GridData2d mD;        // 密度场
-            GridData2d mT;        // 温度场
-            GridData2d mSolid;    // 固体标记场
+            int isSolidCell(int i, int j);              // Returns 1 if true, else otherwise
+            int isSolidFace(int i, int j, Direction d); // Returns 1 if true, else otherwise
 
-            float cellSize;       // 网格单元大小
-            int dim[2];          // 网格维度
+            bool inSolid(const glm::vec2 &pt);
+            bool inSolid(const glm::vec2 &pt, int &i, int &j);
 
-        protected:
-            // 射线与固体cell相交检测
-            bool intersects(const glm::vec2 &wPos, const glm::vec2 &wDir, int i, int j, double &time);
+            bool intersects(const glm::vec2 &pt, const glm::vec2 &dir, int i, int j, double &time);
+            int numSolidCells();
+
+            // ������������Ԫ֮���ѹ��ϵ��
+            double getPressureCoeffBetweenCells(int i0, int j0, int i1, int j1);
+            
+            // ����ɢ��
+            double getDivergence(int i, int j);
+            // ���ɢ��
+            double checkDivergence(int i, int j);
+            bool checkDivergence();
+
+            // ����Boussinesq Force
+            double getBoussinesqForce(const glm::vec2 &pt);
+
+            float cellSize;             // 网格单元大小
+            int dim[2];                 // 网格维度 [宽, 高]
+
+            Glb::GridData2dX mU;        // X方向速度分量
+            Glb::GridData2dY mV;        // Y方向速度分量
+            Glb::CubicGridData2d mD;    // 密度场
+            Glb::CubicGridData2d mT;    // 温度场
+
+            Glb::GridData2d mSolid;     // 固体标记（1表示固体，0表示流体）
         };
+
+/**
+ * 遍历所有网格单元的宏
+ * 用于快速遍历网格中的所有单元
+ */
+#define FOR_EACH_CELL                                                \
+    for (int j = 0; j < Eulerian2dPara::theDim2d[MACGrid2d::Y]; j++) \
+        for (int i = 0; i < Eulerian2dPara::theDim2d[MACGrid2d::X]; i++)
+
+/**
+ * 遍历所有网格线的宏
+ * 用于遍历速度分量所在的网格线
+ */
+#define FOR_EACH_LINE                                                    \
+    for (int j = 0; j < Eulerian2dPara::theDim2d[MACGrid2d::Y] + 1; j++) \
+        for (int i = 0; i < Eulerian2dPara::theDim2d[MACGrid2d::X] + 1; i++)
+
     }
 }
 

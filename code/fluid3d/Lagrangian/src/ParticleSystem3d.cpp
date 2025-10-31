@@ -9,37 +9,30 @@ namespace FluidSimulation
     {
         ParticleSystem3d::ParticleSystem3d()
         {
-            // 构造函数,成员变量已在头文件中初始化
         }
 
         ParticleSystem3d::~ParticleSystem3d()
         {
-            // 析构函数,vector会自动清理内存
         }
 
-        void ParticleSystem3d::setContainerSize(glm::vec3 corner = glm::vec3(0.0, 0.0, 0.0), 
-                                              glm::vec3 size = glm::vec3(1, 1, 1))
+        void ParticleSystem3d::setContainerSize(glm::vec3 corner = glm::vec3(0.0, 0.0, 0.0), glm::vec3 size = glm::vec3(1, 1, 1))
         {
-            // 应用缩放
+
             size *= Lagrangian3dPara::scale;
 
-            // 设置容器边界,考虑支持半径
             lowerBound = corner - supportRadius + particleDiameter;
             upperBound = corner + size + supportRadius - particleDiameter;
             containerCenter = (lowerBound + upperBound) / 2.0f;
             size = upperBound - lowerBound;
 
-            // 计算空间划分的块数量
+            // 三个方向的block数量
             blockNum.x = floor(size.x / supportRadius);
             blockNum.y = floor(size.y / supportRadius);
             blockNum.z = floor(size.z / supportRadius);
 
-            // 计算每个块的大小
-            blockSize = glm::vec3(size.x / blockNum.x, 
-                                size.y / blockNum.y, 
-                                size.z / blockNum.z);
+            // 一个block的大小
+            blockSize = glm::vec3(size.x / blockNum.x, size.y / blockNum.y, size.z / blockNum.z);
 
-            // 初始化块偏移数组(用于邻居搜索)
             blockIdOffs.resize(27);
             int p = 0;
             for (int k = -1; k <= 1; k++)
@@ -54,7 +47,6 @@ namespace FluidSimulation
                 }
             }
 
-            // 清空粒子数组
             particles.clear();
         }
 
@@ -105,7 +97,6 @@ namespace FluidSimulation
 
         uint32_t ParticleSystem3d::getBlockIdByPosition(glm::vec3 position)
         {
-            // 检查位置是否在容器范围内
             if (position.x < lowerBound.x ||
                 position.y < lowerBound.y ||
                 position.z < lowerBound.z ||
@@ -116,7 +107,6 @@ namespace FluidSimulation
                 return -1;
             }
 
-            // 计算位置所在的块ID
             glm::vec3 deltePos = position - lowerBound;
             uint32_t c = floor(deltePos.x / blockSize.x);
             uint32_t r = floor(deltePos.y / blockSize.y);
@@ -126,14 +116,13 @@ namespace FluidSimulation
 
         void ParticleSystem3d::updateBlockInfo()
         {
-            // 根据块ID对粒子进行排序
             std::sort(particles.begin(), particles.end(),
                       [=](particle3d &first, particle3d &second)
                       {
                           return first.blockId < second.blockId;
                       });
 
-            // 更新每个块中粒子的范围
+
             blockExtens = std::vector<glm::uvec2>(blockNum.x * blockNum.y * blockNum.z, glm::uvec2(0, 0));
             int curBlockId = 0;
             int left = 0;

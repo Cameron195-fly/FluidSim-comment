@@ -1,9 +1,16 @@
+/**
+ * Eulerian2dComponent.cpp: 2D欧拉流体组件实现文件
+ * 实现组件的初始化、仿真和渲染功能
+ */
+
 #include "Eulerian2dComponent.h"
 
 namespace FluidSimulation {
     namespace Eulerian2d {
 
-        // 关闭组件,释放资源
+        /**
+         * 关闭组件，释放资源
+         */
         void Eulerian2dComponent::shutDown() {
             delete renderer, solver, grid;
             renderer = NULL;

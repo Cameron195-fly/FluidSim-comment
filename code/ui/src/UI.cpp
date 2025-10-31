@@ -1,11 +1,23 @@
+/**
+ * UI.cpp: 用户界面主类实现文件
+ * 实现UI系统的初始化和主循环
+ */
+
 #include "UI.h"
 
 namespace FluidSimulation {
 
+    /**
+     * 构造函数
+     */
     UI::UI() {
         // 构造函数,无需初始化
     }
 
+    /**
+     * 运行UI主循环
+     * 初始化窗口、ImGui，并进入主渲染循环
+     */
     void UI::run() {
         // 初始化ImGui
         IMGUI_CHECKVERSION();
