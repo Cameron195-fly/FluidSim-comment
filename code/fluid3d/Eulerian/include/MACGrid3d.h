@@ -1,6 +1,6 @@
 /**
- * MACGrid3d.h: 3D MACç½‘æ ¼å¤´æ–‡ä»¶
- * å®šä¹‰åŸºäºŽMACï¼ˆMarker-And-Cellï¼‰æ ¼å¼çš„3Dç½‘æ ¼æ•°æ®ç»“æž„
+ * MACGrid3d.h: 3D MACÍø¸ñÍ·ÎÄ¼þ
+ * ¶¨Òå»ùÓÚMAC£¨Marker-And-Cell£©¸ñÊ½µÄ3DÍø¸ñÊý¾Ý½á¹¹
  */
 
 #pragma once
@@ -17,9 +17,9 @@ namespace FluidSimulation
     namespace Eulerian3d
     {
         /**
-         * 3D MACç½‘æ ¼ç±»
-         * å­˜å‚¨æµä½“çš„é€Ÿåº¦ã€å¯†åº¦ã€æ¸©åº¦ç­‰ç‰©ç†é‡
-         * MACæ ¼å¼ï¼šé€Ÿåº¦åˆ†é‡å­˜å‚¨åœ¨ç½‘æ ¼é¢ä¸­å¿ƒï¼Œæ ‡é‡å­˜å‚¨åœ¨ç½‘æ ¼å•å…ƒä¸­å¿ƒ
+         * 3D MACÍø¸ñÀà
+         * ´æ´¢Á÷ÌåµÄËÙ¶È¡¢ÃÜ¶È¡¢ÎÂ¶ÈµÈÎïÀíÁ¿
+         * MAC¸ñÊ½£ºËÙ¶È·ÖÁ¿´æ´¢ÔÚÍø¸ñÃæÖÐÐÄ£¬±êÁ¿´æ´¢ÔÚÍø¸ñµ¥ÔªÖÐÐÄ
          */
         class MACGrid3d
         {
@@ -81,21 +81,21 @@ namespace FluidSimulation
 
             double getBoussinesqForce(const glm::vec3 &pt);
 
-            float cellSize;             // ç½‘æ ¼å•å…ƒå¤§å°
-            int dim[3];                 // ç½‘æ ¼ç»´åº¦ [å®½, é«˜, æ·±]
+            float cellSize;             // Íø¸ñµ¥Ôª´óÐ¡
+            int dim[3];                 // Íø¸ñÎ¬¶È [¿í, ¸ß, Éî]
 
         public:
-            Glb::GridData3dX mU;        // Xæ–¹å‘é€Ÿåº¦åˆ†é‡
-            Glb::GridData3dY mV;        // Yæ–¹å‘é€Ÿåº¦åˆ†é‡
-            Glb::GridData3dZ mW;        // Zæ–¹å‘é€Ÿåº¦åˆ†é‡
-            Glb::CubicGridData3d mD;    // å¯†åº¦åœº
-            Glb::CubicGridData3d mT;    // æ¸©åº¦åœº
-            Glb::GridData3d mSolid;     // å›ºä½“æ ‡è®°ï¼ˆ1è¡¨ç¤ºå›ºä½“ï¼Œ0è¡¨ç¤ºæµä½“ï¼‰
+            Glb::GridData3dX mU;        // X·½ÏòËÙ¶È·ÖÁ¿
+            Glb::GridData3dY mV;        // Y·½ÏòËÙ¶È·ÖÁ¿
+            Glb::GridData3dZ mW;        // Z·½ÏòËÙ¶È·ÖÁ¿
+            Glb::CubicGridData3d mD;    // ÃÜ¶È³¡
+            Glb::CubicGridData3d mT;    // ÎÂ¶È³¡
+            Glb::GridData3d mSolid;     // ¹ÌÌå±ê¼Ç£¨1±íÊ¾¹ÌÌå£¬0±íÊ¾Á÷Ìå£©
         };
 
 /**
- * éåŽ†æ‰€æœ‰ç½‘æ ¼å•å…ƒçš„å®
- * ç”¨äºŽå¿«é€ŸéåŽ†ç½‘æ ¼ä¸­çš„æ‰€æœ‰å•å…ƒ
+ * ±éÀúËùÓÐÍø¸ñµ¥ÔªµÄºê
+ * ÓÃÓÚ¿ìËÙ±éÀúÍø¸ñÖÐµÄËùÓÐµ¥Ôª
  */
 #define FOR_EACH_CELL                                                    \
     for (int k = 0; k < Eulerian3dPara::theDim3d[MACGrid3d::Z]; k++)     \
@@ -103,8 +103,8 @@ namespace FluidSimulation
             for (int i = 0; i < Eulerian3dPara::theDim3d[MACGrid3d::X]; i++)
 
 /**
- * éåŽ†æ‰€æœ‰ç½‘æ ¼é¢çš„å®
- * ç”¨äºŽéåŽ†é€Ÿåº¦åˆ†é‡æ‰€åœ¨çš„ç½‘æ ¼é¢
+ * ±éÀúËùÓÐÍø¸ñÃæµÄºê
+ * ÓÃÓÚ±éÀúËÙ¶È·ÖÁ¿ËùÔÚµÄÍø¸ñÃæ
  */
 #define FOR_EACH_FACE                                                        \
     for (int k = 0; k < Eulerian3dPara::theDim3d[MACGrid3d::Z] + 1; k++)     \

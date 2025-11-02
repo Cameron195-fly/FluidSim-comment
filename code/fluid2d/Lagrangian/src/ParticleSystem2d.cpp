@@ -16,26 +16,26 @@ namespace FluidSimulation
         {
         }
 
-        // è®¾ç½®æµä½“å®¹å™¨çš„å¤§å°
+        // ÉèÖÃÁ÷ÌåÈİÆ÷µÄ´óĞ¡
         void ParticleSystem2d::setContainerSize(glm::vec2 lower = glm::vec2(-1.0f, -1.0f), glm::vec2 upper = glm::vec2(1.0f, 1.0f))
         {
-            // åº”ç”¨ç¼©æ”¾
+            // Ó¦ÓÃËõ·Å
             lower *=  Lagrangian2dPara::scale;
             upper *= Lagrangian2dPara::scale;
 
-            // è®¾ç½®è¾¹ç•Œ,è€ƒè™‘æ”¯æŒåŠå¾„å’Œç²’å­ç›´å¾„
+            // ÉèÖÃ±ß½ç,¿¼ÂÇÖ§³Ö°ë¾¶ºÍÁ£×ÓÖ±¾¶
             lowerBound = lower - supportRadius + particleDiameter;
             upperBound = upper + supportRadius - particleDiameter;
             containerCenter = (lowerBound + upperBound) / 2.0f;
 
             glm::vec2 size = upperBound - lowerBound;
 
-            // è®¡ç®—å—çš„æ•°é‡å’Œå¤§å°
+            // ¼ÆËã¿éµÄÊıÁ¿ºÍ´óĞ¡
             blockNum.x = floor(size.x / supportRadius);
             blockNum.y = floor(size.y / supportRadius);
             blockSize = glm::vec2(size.x / blockNum.x, size.y / blockNum.y);
 
-            // åˆå§‹åŒ–å—åç§»æ•°ç»„
+            // ³õÊ¼»¯¿éÆ«ÒÆÊı×é
             blockIdOffs.resize(9);
             int p = 0;
             for (int j = -1; j <= 1; j++)
@@ -47,20 +47,20 @@ namespace FluidSimulation
                 }
             }
 
-            // æ¸…ç©ºç²’å­æ•°ç»„
+            // Çå¿ÕÁ£×ÓÊı×é
             particles.clear();
         }
 
-        // æ·»åŠ æµä½“å—
+        // Ìí¼ÓÁ÷Ìå¿é
         int ParticleSystem2d::addFluidBlock(glm::vec2 lowerCorner, glm::vec2 upperCorner, glm::vec2 v0, float particleSpace)
         {
-            // åº”ç”¨ç¼©æ”¾
+            // Ó¦ÓÃËõ·Å
             lowerCorner *= Lagrangian2dPara::scale;
             upperCorner *= Lagrangian2dPara::scale;
 
             glm::vec2 size = upperCorner - lowerCorner;
 
-            // æ£€æŸ¥è¾¹ç•Œ
+            // ¼ì²é±ß½ç
             if (lowerCorner.x < lowerBound.x ||
                 lowerCorner.y < lowerBound.y ||
                 upperCorner.x > upperBound.x ||
@@ -69,23 +69,23 @@ namespace FluidSimulation
                 return 0;
             }
 
-            // è®¡ç®—ç²’å­æ•°é‡
+            // ¼ÆËãÁ£×ÓÊıÁ¿
             glm::uvec2 particleNum = glm::uvec2(size.x / particleSpace, size.y / particleSpace);
             std::vector<ParticleInfo2d> tempParticles(particleNum.x * particleNum.y);
 
-            // éšæœºç”Ÿæˆå™¨,ç”¨äºç²’å­ä½ç½®çš„æ‰°åŠ¨
+            // Ëæ»úÉú³ÉÆ÷,ÓÃÓÚÁ£×ÓÎ»ÖÃµÄÈÅ¶¯
             Glb::RandomGenerator rand;
             int p = 0;
-            // åœ¨æµä½“å—ä¸­ç”Ÿæˆç²’å­
+            // ÔÚÁ÷Ìå¿éÖĞÉú³ÉÁ£×Ó
             for (int idX = 0; idX < particleNum.x; idX++)
             {
                 for (int idY = 0; idY < particleNum.y; idY++)
                 {
-                    // æ·»åŠ éšæœºæ‰°åŠ¨é¿å…è§„åˆ™æ’åˆ—
+                    // Ìí¼ÓËæ»úÈÅ¶¯±ÜÃâ¹æÔòÅÅÁĞ
                     float x = (idX + rand.GetUniformRandom()) * particleSpace;
                     float y = (idY + rand.GetUniformRandom()) * particleSpace;
 
-                    // è®¾ç½®ç²’å­å±æ€§
+                    // ÉèÖÃÁ£×ÓÊôĞÔ
                     tempParticles[p].position = lowerCorner + glm::vec2(x, y);
                     tempParticles[p].blockId = getBlockIdByPosition(tempParticles[p].position);
                     tempParticles[p].density = Lagrangian2dPara::density;
@@ -94,15 +94,15 @@ namespace FluidSimulation
                 }
             }
 
-            // å°†æ–°ç²’å­æ·»åŠ åˆ°ç³»ç»Ÿä¸­
+            // ½«ĞÂÁ£×ÓÌí¼Óµ½ÏµÍ³ÖĞ
             particles.insert(particles.end(), tempParticles.begin(), tempParticles.end());
             return particles.size();
         }
 
-        // æ ¹æ®ä½ç½®è·å–å—ID
+        // ¸ù¾İÎ»ÖÃ»ñÈ¡¿éID
         uint32_t ParticleSystem2d::getBlockIdByPosition(glm::vec2 position)
         {
-            // æ£€æŸ¥è¾¹ç•Œ
+            // ¼ì²é±ß½ç
             if (position.x < lowerBound.x ||
                 position.y < lowerBound.y ||
                 position.x > upperBound.x ||
@@ -111,24 +111,24 @@ namespace FluidSimulation
                 return -1;
             }
 
-            // è®¡ç®—å—ç´¢å¼•
+            // ¼ÆËã¿éË÷Òı
             glm::vec2 deltePos = position - lowerBound;
             uint32_t c = floor(deltePos.x / blockSize.x);
             uint32_t r = floor(deltePos.y / blockSize.y);
             return r * blockNum.x + c;
         }
 
-        // æ›´æ–°å—ä¿¡æ¯
+        // ¸üĞÂ¿éĞÅÏ¢
         void ParticleSystem2d::updateBlockInfo()
         {
-            // æ ¹æ®å—IDå¯¹ç²’å­è¿›è¡Œæ’åº
+            // ¸ù¾İ¿éID¶ÔÁ£×Ó½øĞĞÅÅĞò
             std::sort(particles.begin(), particles.end(),
                       [=](ParticleInfo2d &first, ParticleInfo2d &second)
                       {
                           return first.blockId < second.blockId;
                       });
 
-            // æ›´æ–°æ¯ä¸ªå—ä¸­ç²’å­çš„èŒƒå›´
+            // ¸üĞÂÃ¿¸ö¿éÖĞÁ£×ÓµÄ·¶Î§
             blockExtens = std::vector<glm::uvec2>(blockNum.x * blockNum.y, glm::uvec2(0, 0));
             int curBlockId = 0;
             int left = 0;

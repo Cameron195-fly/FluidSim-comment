@@ -11,17 +11,17 @@ namespace FluidSimulation
 {
     namespace Lagrangian3d
     {
-        // æ‹‰æ ¼æœ—æ—¥æ³•æµä½“æ±‚è§£å™¨ç±»
-        // è´Ÿè´£æ±‚è§£åŸºäºç²’å­çš„ä¸‰ç»´æµä½“åŠ¨åŠ›å­¦æ–¹ç¨‹
+        // À­¸ñÀÊÈÕ·¨Á÷ÌåÇó½âÆ÷Àà
+        // ¸ºÔğÇó½â»ùÓÚÁ£×ÓµÄÈıÎ¬Á÷Ìå¶¯Á¦Ñ§·½³Ì
         class Solver
         {
         public:
             Solver(ParticleSystem3d &ps);
 
-            void solve();                         // æ±‚è§£æµä½“æ–¹ç¨‹
+            void solve();                         // Çó½âÁ÷Ìå·½³Ì
 
         private:
-            ParticleSystem3d &mPs;               // ç²’å­ç³»ç»Ÿå¼•ç”¨
+            ParticleSystem3d &mPs;               // Á£×ÓÏµÍ³ÒıÓÃ
         };
     }
 }

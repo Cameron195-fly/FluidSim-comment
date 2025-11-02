@@ -7,16 +7,16 @@
 
 namespace Glb {
 
-    // æ—¥å¿—è®°å½•å™¨ç±»,ç”¨äºè®°å½•å’Œç®¡ç†ç³»ç»Ÿæ—¥å¿—
+    // ÈÕÖ¾¼ÇÂ¼Æ÷Àà,ÓÃÓÚ¼ÇÂ¼ºÍ¹ÜÀíÏµÍ³ÈÕÖ¾
     class Logger {
     public:
-        // å•ä¾‹æ¨¡å¼è·å–å®ä¾‹
+        // µ¥ÀıÄ£Ê½»ñÈ¡ÊµÀı
         static Logger& getInstance() {
             static Logger instance;
             return instance;
         }
 
-        // æ·»åŠ ä¸€æ¡æ—¥å¿—ä¿¡æ¯åˆ°ç¼“å†²åŒº
+        // Ìí¼ÓÒ»ÌõÈÕÖ¾ĞÅÏ¢µ½»º³åÇø
         void addLog(const std::string& message) {
             std::time_t now = std::time(nullptr);
             std::tm* localTime = std::localtime(&now);
@@ -26,12 +26,12 @@ namespace Glb {
             logBuffer.push_back(timeString + message);
         }
 
-        // æ¸…ç©ºæ—¥å¿—ç¼“å†²åŒº
+        // Çå¿ÕÈÕÖ¾»º³åÇø
         void clearLog() {
             logBuffer.clear();
         }
 
-        // è·å–æ—¥å¿—ç¼“å†²åŒº
+        // »ñÈ¡ÈÕÖ¾»º³åÇø
         std::vector<std::string>& getLog() {
             return logBuffer;
         }
@@ -43,7 +43,7 @@ namespace Glb {
         Logger(const Logger&) = delete;
         Logger& operator=(const Logger&) = delete;
 
-        std::vector<std::string> logBuffer; // æ—¥å¿—ç¼“å†²åŒº
+        std::vector<std::string> logBuffer; // ÈÕÖ¾»º³åÇø
     };
 
 }

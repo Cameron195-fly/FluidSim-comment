@@ -1,6 +1,6 @@
 /**
- * Eulerian2dComponent.cpp: 2Dæ¬§æ‹‰æµä½“ç»„ä»¶å®žçŽ°æ–‡ä»¶
- * å®žçŽ°ç»„ä»¶çš„åˆå§‹åŒ–ã€ä»¿çœŸå’Œæ¸²æŸ“åŠŸèƒ½
+ * Eulerian2dComponent.cpp: 2DÅ·À­Á÷Ìå×é¼þÊµÏÖÎÄ¼þ
+ * ÊµÏÖ×é¼þµÄ³õÊ¼»¯¡¢·ÂÕæºÍäÖÈ¾¹¦ÄÜ
  */
 
 #include "Eulerian2dComponent.h"
@@ -9,7 +9,7 @@ namespace FluidSimulation {
     namespace Eulerian2d {
 
         /**
-         * å…³é—­ç»„ä»¶ï¼Œé‡Šæ”¾èµ„æº
+         * ¹Ø±Õ×é¼þ£¬ÊÍ·Å×ÊÔ´
          */
         void Eulerian2dComponent::shutDown() {
             delete renderer, solver, grid;
@@ -18,42 +18,42 @@ namespace FluidSimulation {
             grid = NULL;
         }
 
-        // åˆå§‹åŒ–ç»„ä»¶
+        // ³õÊ¼»¯×é¼þ
         void Eulerian2dComponent::init() {
-            // å¦‚æžœå·²ç»åˆå§‹åŒ–è¿‡,å…ˆé‡Šæ”¾èµ„æº
+            // Èç¹ûÒÑ¾­³õÊ¼»¯¹ý,ÏÈÊÍ·Å×ÊÔ´
             if (renderer != NULL || solver != NULL || grid != NULL) {
                 shutDown();
             }
 
-            // æ¸…ç©ºè®¡æ—¶å™¨
+            // Çå¿Õ¼ÆÊ±Æ÷
             Glb::Timer::getInstance().clear();
 
-            // åˆ›å»ºMACç½‘æ ¼
+            // ´´½¨MACÍø¸ñ
             grid = new MACGrid2d();
 
-            // è®°å½•ç½‘æ ¼åˆ›å»ºæ—¥å¿—
+            // ¼ÇÂ¼Íø¸ñ´´½¨ÈÕÖ¾
             Glb::Logger::getInstance().addLog("2d MAC gird created. dimension: " + std::to_string(Eulerian2dPara::theDim2d[0]) + "x"
                 + std::to_string(Eulerian2dPara::theDim2d[1]) + ". cell size:" + std::to_string(Eulerian2dPara::theCellSize2d).substr(0,3));
 
-            // åˆ›å»ºæ¸²æŸ“å™¨å’Œæ±‚è§£å™¨
+            // ´´½¨äÖÈ¾Æ÷ºÍÇó½âÆ÷
             renderer = new Renderer();
             solver = new Solver(*grid);
         }
 
-        // æ‰§è¡Œä¸€æ­¥æ¨¡æ‹Ÿ
+        // Ö´ÐÐÒ»²½Ä£Äâ
         void Eulerian2dComponent::simulate() {
-            // æ›´æ–°çƒŸé›¾æº
+            // ¸üÐÂÑÌÎíÔ´
             grid->updateSources();
-            // æ±‚è§£æµä½“æ–¹ç¨‹
+            // Çó½âÁ÷Ìå·½³Ì
             solver->solve();
         }
 
-        // èŽ·å–æ¸²æŸ“ç»“æžœçš„çº¹ç†ID
+        // »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
         GLuint Eulerian2dComponent::getRenderedTexture()
         {
-            // ç»˜åˆ¶ç½‘æ ¼
+            // »æÖÆÍø¸ñ
             renderer->draw(*grid);
-            // è¿”å›žæ¸²æŸ“çš„çº¹ç†
+            // ·µ»ØäÖÈ¾µÄÎÆÀí
             return renderer->getTextureID();
         }
     }

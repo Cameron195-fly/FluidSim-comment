@@ -17,33 +17,33 @@ namespace FluidSimulation
 {
     namespace Lagrangian3d
     {
-        // æ‹‰æ ¼æœ—æ—¥æ³•æµä½“æ¸²æŸ“å™¨ç±»
-        // è´Ÿè´£å°†ä¸‰ç»´ç²’å­ç³»ç»Ÿå¯è§†åŒ–
+        // À­¸ñÀÊÈÕ·¨Á÷ÌåäÖÈ¾Æ÷Àà
+        // ¸ºÔğ½«ÈıÎ¬Á£×ÓÏµÍ³¿ÉÊÓ»¯
         class Renderer
         {
         public:
             Renderer(){};
 
-            void init();                          // åˆå§‹åŒ–æ¸²æŸ“å™¨
-            GLuint getRenderedTexture();          // è·å–æ¸²æŸ“ç»“æœçš„çº¹ç†ID
-            void draw(ParticleSystem3d &ps);      // ç»˜åˆ¶ç²’å­ç³»ç»Ÿ
+            void init();                          // ³õÊ¼»¯äÖÈ¾Æ÷
+            GLuint getRenderedTexture();          // »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
+            void draw(ParticleSystem3d &ps);      // »æÖÆÁ£×ÓÏµÍ³
 
         private:
-            void MakeVertexArrays();              // åˆ›å»ºé¡¶ç‚¹æ•°ç»„
+            void MakeVertexArrays();              // ´´½¨¶¥µãÊı×é
 
         private:
-            // ç€è‰²å™¨å’Œå®¹å™¨
-            Glb::Shader *shader = nullptr;        // ç€è‰²å™¨ç¨‹åº
-            Glb::Container *container = nullptr;   // å®¹å™¨å¯¹è±¡
+            // ×ÅÉ«Æ÷ºÍÈİÆ÷
+            Glb::Shader *shader = nullptr;        // ×ÅÉ«Æ÷³ÌĞò
+            Glb::Container *container = nullptr;   // ÈİÆ÷¶ÔÏó
 
-            // OpenGLæ¸²æŸ“å¯¹è±¡
-            GLuint FBO = 0;                       // å¸§ç¼“å†²å¯¹è±¡
-            GLuint RBO = 0;                       // æ¸²æŸ“ç¼“å†²å¯¹è±¡
-            GLuint VAO = 0;                       // é¡¶ç‚¹æ•°ç»„å¯¹è±¡
-            GLuint VBO = 0;                       // é¡¶ç‚¹ç¼“å†²å¯¹è±¡
-            GLuint textureID = 0;                 // æ¸²æŸ“çº¹ç†ID
+            // OpenGLäÖÈ¾¶ÔÏó
+            GLuint FBO = 0;                       // Ö¡»º³å¶ÔÏó
+            GLuint RBO = 0;                       // äÖÈ¾»º³å¶ÔÏó
+            GLuint VAO = 0;                       // ¶¥µãÊı×é¶ÔÏó
+            GLuint VBO = 0;                       // ¶¥µã»º³å¶ÔÏó
+            GLuint textureID = 0;                 // äÖÈ¾ÎÆÀíID
 
-            int32_t particleNum = 0;              // ç²’å­æ•°é‡
+            int32_t particleNum = 0;              // Á£×ÓÊıÁ¿
         };
     }
 }

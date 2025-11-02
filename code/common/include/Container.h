@@ -11,19 +11,19 @@
 namespace Glb {
 	class Container {
 	public:
-		void resetSize(float x, float y, float z);  // é‡ç½®å®¹å™¨å¤§å°
-		void draw();                                // ç»˜åˆ¶å®¹å™¨
-		void init();                                // åˆå§‹åŒ–å®¹å™¨
+		void resetSize(float x, float y, float z);  // ÖØÖÃÈİÆ÷´óĞ¡
+		void draw();                                // »æÖÆÈİÆ÷
+		void init();                                // ³õÊ¼»¯ÈİÆ÷
 
 	private:
-		Shader* shader = NULL;                      // ç€è‰²å™¨ç¨‹åº
+		Shader* shader = NULL;                      // ×ÅÉ«Æ÷³ÌĞò
 
-		float x = 1.0f;                            // å®¹å™¨xè½´é•¿åº¦
-		float y = 1.0f;                            // å®¹å™¨yè½´é•¿åº¦ 
-		float z = 1.0f;                            // å®¹å™¨zè½´é•¿åº¦
+		float x = 1.0f;                            // ÈİÆ÷xÖá³¤¶È
+		float y = 1.0f;                            // ÈİÆ÷yÖá³¤¶È 
+		float z = 1.0f;                            // ÈİÆ÷zÖá³¤¶È
 
-		GLuint VBO = 0;                            // é¡¶ç‚¹ç¼“å†²å¯¹è±¡
-		GLuint VAO = 0;                            // é¡¶ç‚¹æ•°ç»„å¯¹è±¡
+		GLuint VBO = 0;                            // ¶¥µã»º³å¶ÔÏó
+		GLuint VAO = 0;                            // ¶¥µãÊı×é¶ÔÏó
 
 	};
 }

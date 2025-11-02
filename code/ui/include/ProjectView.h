@@ -2,11 +2,11 @@
 #ifndef __PROJECT_VIEW_H__
 #define __PROJECT_VIEW_H__
 
-// OpenGLç›¸å…³å¤´æ–‡ä»¶
+// OpenGLÏà¹ØÍ·ÎÄ¼ş
 #include "glad/glad.h"
 #include "glfw3.h"
 
-// ImGuiç›¸å…³å¤´æ–‡ä»¶
+// ImGuiÏà¹ØÍ·ÎÄ¼ş
 #include "imgui.h"
 #include "imgui_internal.h"
 #include "imgui_impl_glfw.h"
@@ -15,17 +15,17 @@
 #include "Manager.h"
 
 namespace FluidSimulation {
-	// é¡¹ç›®è§†å›¾ç±»
-	// è´Ÿè´£æ˜¾ç¤ºç³»ç»Ÿæ—¥å¿—å’Œè°ƒè¯•ä¿¡æ¯
+	// ÏîÄ¿ÊÓÍ¼Àà
+	// ¸ºÔğÏÔÊ¾ÏµÍ³ÈÕÖ¾ºÍµ÷ÊÔĞÅÏ¢
 	class ProjectView {
 	private:
-		GLFWwindow* window;	// GLFWçª—å£
-		ImVec2 pos;			// è§†å›¾ä½ç½®
+		GLFWwindow* window;	// GLFW´°¿Ú
+		ImVec2 pos;			// ÊÓÍ¼Î»ÖÃ
 
 	public:
 		ProjectView();
 		ProjectView(GLFWwindow* window);
-		void display();		// æ˜¾ç¤ºæ—¥å¿—ä¿¡æ¯
+		void display();		// ÏÔÊ¾ÈÕÖ¾ĞÅÏ¢
 	};
 }
 

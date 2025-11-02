@@ -1,6 +1,6 @@
 /**
- * Configure.h: ç³»ç»Ÿé…ç½®æ–‡ä»¶
- * å®šä¹‰ç³»ç»Ÿçš„å„ç§é…ç½®å‚æ•°å’Œå…¨å±€å˜é‡
+ * Configure.h: ÏµÍ³ÅäÖÃÎÄ¼ş
+ * ¶¨ÒåÏµÍ³µÄ¸÷ÖÖÅäÖÃ²ÎÊıºÍÈ«¾Ö±äÁ¿
  */
 
 #pragma once
@@ -14,10 +14,10 @@
 #include "glm/glm.hpp"
 
 /**
- * çº¿æ€§æ’å€¼å®
- * @param a èµ·å§‹å€¼
- * @param b ç»“æŸå€¼
- * @param t æ’å€¼å‚æ•° [0,1]
+ * ÏßĞÔ²åÖµºê
+ * @param a ÆğÊ¼Öµ
+ * @param b ½áÊøÖµ
+ * @param t ²åÖµ²ÎÊı [0,1]
  */
 #define LERP(a, b, t) (1 - t) * a + t *b
 
@@ -26,29 +26,29 @@
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 #endif
 
-// æ¸²æŸ“åˆ†è¾¨ç‡
-extern int imageWidth;      // æ¸²æŸ“å›¾åƒå®½åº¦
-extern int imageHeight;     // æ¸²æŸ“å›¾åƒé«˜åº¦
+// äÖÈ¾·Ö±æÂÊ
+extern int imageWidth;      // äÖÈ¾Í¼Ïñ¿í¶È
+extern int imageHeight;     // äÖÈ¾Í¼Ïñ¸ß¶È
 
-// çª—å£å°ºå¯¸
-extern int windowWidth;     // çª—å£å®½åº¦
-extern int windowHeight;    // çª—å£é«˜åº¦
+// ´°¿Ú³ß´ç
+extern int windowWidth;     // ´°¿Ú¿í¶È
+extern int windowHeight;    // ´°¿Ú¸ß¶È
 
-// UIè®¾ç½®
-extern float fontSize;      // å­—ä½“å¤§å°
+// UIÉèÖÃ
+extern float fontSize;      // ×ÖÌå´óĞ¡
 
-// ä»¿çœŸçŠ¶æ€
-extern bool simulating;     // æ˜¯å¦æ­£åœ¨ä»¿çœŸ
+// ·ÂÕæ×´Ì¬
+extern bool simulating;     // ÊÇ·ñÕıÔÚ·ÂÕæ
 
 /**
- * 2Dæ¬§æ‹‰æ–¹æ³•å‚æ•°å‘½åç©ºé—´
- * åŒ…å«2Dæ¬§æ‹‰æµä½“ä»¿çœŸçš„æ‰€æœ‰é…ç½®å‚æ•°
+ * 2DÅ·À­·½·¨²ÎÊıÃüÃû¿Õ¼ä
+ * °üº¬2DÅ·À­Á÷Ìå·ÂÕæµÄËùÓĞÅäÖÃ²ÎÊı
  */
 namespace Eulerian2dPara
 {
     /**
-     * çƒŸé›¾æºç»“æ„ä½“
-     * å®šä¹‰çƒŸé›¾æºçš„åˆå§‹ä½ç½®ã€é€Ÿåº¦ã€å¯†åº¦å’Œæ¸©åº¦
+     * ÑÌÎíÔ´½á¹¹Ìå
+     * ¶¨ÒåÑÌÎíÔ´µÄ³õÊ¼Î»ÖÃ¡¢ËÙ¶È¡¢ÃÜ¶ÈºÍÎÂ¶È
      */
     struct SourceSmoke {
         glm::ivec2 position = glm::ivec2(0);
@@ -77,14 +77,14 @@ namespace Eulerian2dPara
 }
 
 /**
- * 3Dæ¬§æ‹‰æ–¹æ³•å‚æ•°å‘½åç©ºé—´
- * åŒ…å«3Dæ¬§æ‹‰æµä½“ä»¿çœŸçš„æ‰€æœ‰é…ç½®å‚æ•°
+ * 3DÅ·À­·½·¨²ÎÊıÃüÃû¿Õ¼ä
+ * °üº¬3DÅ·À­Á÷Ìå·ÂÕæµÄËùÓĞÅäÖÃ²ÎÊı
  */
 namespace Eulerian3dPara
 {
     /**
-     * çƒŸé›¾æºç»“æ„ä½“
-     * å®šä¹‰çƒŸé›¾æºçš„åˆå§‹ä½ç½®ã€é€Ÿåº¦ã€å¯†åº¦å’Œæ¸©åº¦
+     * ÑÌÎíÔ´½á¹¹Ìå
+     * ¶¨ÒåÑÌÎíÔ´µÄ³õÊ¼Î»ÖÃ¡¢ËÙ¶È¡¢ÃÜ¶ÈºÍÎÂ¶È
      */
     struct SourceSmoke {
         glm::ivec3 position = glm::ivec3(0);
@@ -125,14 +125,14 @@ namespace Eulerian3dPara
 }
 
 /**
- * 2Dæ‹‰æ ¼æœ—æ—¥æ–¹æ³•å‚æ•°å‘½åç©ºé—´
- * åŒ…å«2Dæ‹‰æ ¼æœ—æ—¥æµä½“ä»¿çœŸçš„æ‰€æœ‰é…ç½®å‚æ•°
+ * 2DÀ­¸ñÀÊÈÕ·½·¨²ÎÊıÃüÃû¿Õ¼ä
+ * °üº¬2DÀ­¸ñÀÊÈÕÁ÷Ìå·ÂÕæµÄËùÓĞÅäÖÃ²ÎÊı
  */
 namespace Lagrangian2dPara
 {
     /**
-     * æµä½“å—ç»“æ„ä½“
-     * å®šä¹‰åˆå§‹æµä½“å—çš„ä½ç½®ã€å¤§å°ã€åˆå§‹é€Ÿåº¦å’Œç²’å­é—´è·
+     * Á÷Ìå¿é½á¹¹Ìå
+     * ¶¨Òå³õÊ¼Á÷Ìå¿éµÄÎ»ÖÃ¡¢´óĞ¡¡¢³õÊ¼ËÙ¶ÈºÍÁ£×Ó¼ä¾à
      */
     struct FluidBlock {
         glm::vec2 lowerCorner = glm::vec2(0.0f, 0.0f);
@@ -162,14 +162,14 @@ namespace Lagrangian2dPara
 }
 
 /**
- * 3Dæ‹‰æ ¼æœ—æ—¥æ–¹æ³•å‚æ•°å‘½åç©ºé—´
- * åŒ…å«3Dæ‹‰æ ¼æœ—æ—¥æµä½“ä»¿çœŸçš„æ‰€æœ‰é…ç½®å‚æ•°
+ * 3DÀ­¸ñÀÊÈÕ·½·¨²ÎÊıÃüÃû¿Õ¼ä
+ * °üº¬3DÀ­¸ñÀÊÈÕÁ÷Ìå·ÂÕæµÄËùÓĞÅäÖÃ²ÎÊı
  */
 namespace Lagrangian3dPara
 {
     /**
-     * æµä½“å—ç»“æ„ä½“
-     * å®šä¹‰åˆå§‹æµä½“å—çš„ä½ç½®ã€å¤§å°ã€åˆå§‹é€Ÿåº¦å’Œç²’å­é—´è·
+     * Á÷Ìå¿é½á¹¹Ìå
+     * ¶¨Òå³õÊ¼Á÷Ìå¿éµÄÎ»ÖÃ¡¢´óĞ¡¡¢³õÊ¼ËÙ¶ÈºÍÁ£×Ó¼ä¾à
      */
     struct FluidBlock {
         glm::vec3 lowerCorner = glm::vec3(0.0f, 0.0f, 0.0f);
@@ -202,11 +202,11 @@ namespace Lagrangian3dPara
     extern float viscosity;
 }
 
-// èµ„æºè·¯å¾„
-extern std::string shaderPath;      // ç€è‰²å™¨æ–‡ä»¶è·¯å¾„
-extern std::string picturePath;      // å›¾ç‰‡æ–‡ä»¶è·¯å¾„
+// ×ÊÔ´Â·¾¶
+extern std::string shaderPath;      // ×ÅÉ«Æ÷ÎÄ¼şÂ·¾¶
+extern std::string picturePath;      // Í¼Æ¬ÎÄ¼şÂ·¾¶
 
-// ç»„ä»¶ç®¡ç†
-extern std::vector<Glb::Component *> methodComponents;  // æ‰€æœ‰æ–¹æ³•ç»„ä»¶çš„åˆ—è¡¨
+// ×é¼ş¹ÜÀí
+extern std::vector<Glb::Component *> methodComponents;  // ËùÓĞ·½·¨×é¼şµÄÁĞ±í
 
 #endif // !__CONFIGURE_H__

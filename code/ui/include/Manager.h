@@ -2,22 +2,22 @@
 #ifndef __MANAGER_H__
 #define __MANAGER_H__
 
-// OpenGLç›¸å…³å¤´æ–‡ä»¶
+// OpenGLÏà¹ØÍ·ÎÄ¼ş
 #include "glad/glad.h"
 #include "glfw3.h"
 
-// ImGuiç›¸å…³å¤´æ–‡ä»¶
+// ImGuiÏà¹ØÍ·ÎÄ¼ş
 #include "imgui.h"
 #include "imgui_internal.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 
-// UIè§†å›¾å¤´æ–‡ä»¶
+// UIÊÓÍ¼Í·ÎÄ¼ş
 #include "SceneView.h"
 #include "InspectorView.h"
 #include "ProjectView.h"
 
-// æµä½“æ¨¡æ‹Ÿç»„ä»¶å¤´æ–‡ä»¶
+// Á÷ÌåÄ£Äâ×é¼şÍ·ÎÄ¼ş
 #include "Lagrangian2dComponent.h"
 #include "Eulerian2dComponent.h"
 #include "Lagrangian3dComponent.h"
@@ -31,21 +31,21 @@ namespace FluidSimulation
 	class InspectorView;
 	class ProjectView;
 
-	// UIç®¡ç†å™¨ç±»(å•ä¾‹æ¨¡å¼)
-	// è´Ÿè´£ç®¡ç†æ‰€æœ‰UIè§†å›¾å’Œæµä½“æ¨¡æ‹Ÿç»„ä»¶
+	// UI¹ÜÀíÆ÷Àà(µ¥ÀıÄ£Ê½)
+	// ¸ºÔğ¹ÜÀíËùÓĞUIÊÓÍ¼ºÍÁ÷ÌåÄ£Äâ×é¼ş
 	class Manager {
 	public:
-		// è·å–å•ä¾‹å®ä¾‹
+		// »ñÈ¡µ¥ÀıÊµÀı
 		static Manager& getInstance() {
 			static Manager instance;
 			return instance;
 		}
 
-		void init(GLFWwindow* window);      // åˆå§‹åŒ–ç®¡ç†å™¨
-		void displayViews();                // æ˜¾ç¤ºæ‰€æœ‰è§†å›¾
-		void displayToolBar();              // æ˜¾ç¤ºå·¥å…·æ 
+		void init(GLFWwindow* window);      // ³õÊ¼»¯¹ÜÀíÆ÷
+		void displayViews();                // ÏÔÊ¾ËùÓĞÊÓÍ¼
+		void displayToolBar();              // ÏÔÊ¾¹¤¾ßÀ¸
 
-		// Getter/Setteræ–¹æ³•
+		// Getter/Setter·½·¨
 		SceneView* getSceneView() const { return sceneView; };
 		InspectorView* getInspectorView() const { return inspectorView; };
 		ProjectView* getProjectView() const { return projectView; };
@@ -54,7 +54,7 @@ namespace FluidSimulation
 		void setMethod(Glb::Component* method) { currentMethod = method; };
 
 	private:
-		// ç§æœ‰æ„é€ å‡½æ•°(å•ä¾‹æ¨¡å¼)
+		// Ë½ÓĞ¹¹Ôìº¯Êı(µ¥ÀıÄ£Ê½)
 		Manager() {
 			window = NULL;
 			sceneView = NULL;
@@ -63,16 +63,16 @@ namespace FluidSimulation
 			currentMethod = NULL;
 		};
 
-		// ç¦æ­¢æ‹·è´å’Œèµ‹å€¼(å•ä¾‹æ¨¡å¼)
+		// ½ûÖ¹¿½±´ºÍ¸³Öµ(µ¥ÀıÄ£Ê½)
 		Manager(const Manager&) = delete;
 		Manager& operator=(const Manager&) = delete;
 		
-		GLFWwindow* window;                 // GLFWçª—å£
-		SceneView* sceneView;               // åœºæ™¯è§†å›¾
-		InspectorView* inspectorView;       // æ£€è§†å™¨è§†å›¾
-		ProjectView* projectView;           // é¡¹ç›®è§†å›¾
+		GLFWwindow* window;                 // GLFW´°¿Ú
+		SceneView* sceneView;               // ³¡¾°ÊÓÍ¼
+		InspectorView* inspectorView;       // ¼ìÊÓÆ÷ÊÓÍ¼
+		ProjectView* projectView;           // ÏîÄ¿ÊÓÍ¼
 
-		Glb::Component* currentMethod;      // å½“å‰é€‰æ‹©çš„æ¨¡æ‹Ÿæ–¹æ³•
+		Glb::Component* currentMethod;      // µ±Ç°Ñ¡ÔñµÄÄ£Äâ·½·¨
 	};
 }
 

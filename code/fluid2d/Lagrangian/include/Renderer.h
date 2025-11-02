@@ -18,29 +18,29 @@ namespace FluidSimulation
 {
     namespace Lagrangian2d
     {
-        // æ‹‰æ ¼æœ—æ—¥æ³•æµä½“æ¸²æŸ“å™¨ç±»
-        // è´Ÿè´£å°†ç²’å­ç³»ç»Ÿå¯è§†åŒ–
+        // À­¸ñÀÊÈÕ·¨Á÷ÌåäÖÈ¾Æ÷Àà
+        // ¸ºÔğ½«Á£×ÓÏµÍ³¿ÉÊÓ»¯
         class Renderer
         {
         public:
             Renderer();
 
-            int32_t init();                                // åˆå§‹åŒ–æ¸²æŸ“å™¨
-            void draw(ParticleSystem2d& ps);               // ç»˜åˆ¶ç²’å­ç³»ç»Ÿ
-            GLuint getRenderedTexture();                   // è·å–æ¸²æŸ“ç»“æœçš„çº¹ç†ID
+            int32_t init();                                // ³õÊ¼»¯äÖÈ¾Æ÷
+            void draw(ParticleSystem2d& ps);               // »æÖÆÁ£×ÓÏµÍ³
+            GLuint getRenderedTexture();                   // »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
 
         private:
-            Glb::Shader *shader = nullptr;                 // ç€è‰²å™¨ç¨‹åº
+            Glb::Shader *shader = nullptr;                 // ×ÅÉ«Æ÷³ÌĞò
 
-            GLuint VAO = 0;                                // é¡¶ç‚¹æ•°ç»„å¯¹è±¡
-            GLuint positionVBO = 0;                        // ä½ç½®é¡¶ç‚¹ç¼“å†²å¯¹è±¡
-            GLuint densityVBO = 0;                         // å¯†åº¦é¡¶ç‚¹ç¼“å†²å¯¹è±¡
+            GLuint VAO = 0;                                // ¶¥µãÊı×é¶ÔÏó
+            GLuint positionVBO = 0;                        // Î»ÖÃ¶¥µã»º³å¶ÔÏó
+            GLuint densityVBO = 0;                         // ÃÜ¶È¶¥µã»º³å¶ÔÏó
 
-            GLuint FBO = 0;                                // å¸§ç¼“å†²å¯¹è±¡
-            GLuint textureID = 0;                          // æ¸²æŸ“çº¹ç†ID
-            GLuint RBO = 0;                                // æ¸²æŸ“ç¼“å†²å¯¹è±¡
+            GLuint FBO = 0;                                // Ö¡»º³å¶ÔÏó
+            GLuint textureID = 0;                          // äÖÈ¾ÎÆÀíID
+            GLuint RBO = 0;                                // äÖÈ¾»º³å¶ÔÏó
 
-            size_t particleNum = 0;                        // ç²’å­æ•°é‡
+            size_t particleNum = 0;                        // Á£×ÓÊıÁ¿
         };
     }
 }

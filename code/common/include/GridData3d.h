@@ -11,7 +11,7 @@ namespace Glb {
 
 	using namespace boost::numeric;
 
-	// 3Dç½‘æ ¼æ•°æ®åŸºç±»,ç”¨äºå­˜å‚¨å’Œå¤„ç†MACç½‘æ ¼ä¸Šçš„æ ‡é‡åœº
+	// 3DÍø¸ñÊı¾İ»ùÀà,ÓÃÓÚ´æ´¢ºÍ´¦ÀíMACÍø¸ñÉÏµÄ±êÁ¿³¡
 	class GridData3d
 	{
 	public:
@@ -20,31 +20,31 @@ namespace Glb {
 		virtual ~GridData3d();
 		virtual GridData3d& operator=(const GridData3d& orig);
 
-		// ç”¨é»˜è®¤å€¼åˆå§‹åŒ–ç½‘æ ¼
+		// ÓÃÄ¬ÈÏÖµ³õÊ¼»¯Íø¸ñ
 		virtual void initialize(double dfltValue = 0.0);
 
-		// è®¿é—®(i,j,k)ä½ç½®ä¸Šçš„å¯æ”¹å˜æ•°æ®
+		// ·ÃÎÊ(i,j,k)Î»ÖÃÉÏµÄ¿É¸Ä±äÊı¾İ
 		virtual double& operator()(int i, int j, int k);
 
-		// ç»™å®šåæ ‡ï¼Œè¿”å›æ’å€¼å¾—åˆ°çš„å€¼
+		// ¸ø¶¨×ø±ê£¬·µ»Ø²åÖµµÃµ½µÄÖµ
 		virtual double interpolate(const glm::vec3& pt);
 
 		ublas::vector<double>& data();
 
-		// ç»™å®šä¸–ç•Œåæ ‡ï¼Œè¿”å›è¯¥ç‚¹æ‰€åœ¨çš„ç½‘æ ¼å•å…ƒ
+		// ¸ø¶¨ÊÀ½ç×ø±ê£¬·µ»Ø¸ÃµãËùÔÚµÄÍø¸ñµ¥Ôª
 		virtual void getCell(const glm::vec3& pt, int& i, int& j, int& k);
 
 		glm::vec3 mMax;
 
 	protected:
 		virtual glm::vec3 worldToSelf(const glm::vec3& pt) const;
-		double mDfltValue;				// é»˜è®¤å€¼ï¼Œç”¨äºåˆå§‹åŒ–æ•°æ®
-		ublas::vector<double> mData;	    // å­˜å‚¨ç½‘æ ¼æ•°æ®çš„ä¸€ç»´æ•°ç»„
-		float cellSize;                  // ç½‘æ ¼å•å…ƒå¤§å°
-		int dim[3];                      // ç½‘æ ¼ç»´åº¦
+		double mDfltValue;				// Ä¬ÈÏÖµ£¬ÓÃÓÚ³õÊ¼»¯Êı¾İ
+		ublas::vector<double> mData;	    // ´æ´¢Íø¸ñÊı¾İµÄÒ»Î¬Êı×é
+		float cellSize;                  // Íø¸ñµ¥Ôª´óĞ¡
+		int dim[3];                      // Íø¸ñÎ¬¶È
 	};
 
-	// Xæ–¹å‘é€Ÿåº¦åˆ†é‡çš„ç½‘æ ¼æ•°æ®ç±»
+	// X·½ÏòËÙ¶È·ÖÁ¿µÄÍø¸ñÊı¾İÀà
 	class GridData3dX : public GridData3d
 	{
 	public:
@@ -55,7 +55,7 @@ namespace Glb {
 		virtual glm::vec3 worldToSelf(const glm::vec3& pt) const;
 	};
 
-	// Yæ–¹å‘é€Ÿåº¦åˆ†é‡çš„ç½‘æ ¼æ•°æ®ç±»
+	// Y·½ÏòËÙ¶È·ÖÁ¿µÄÍø¸ñÊı¾İÀà
 	class GridData3dY : public GridData3d
 	{
 	public:
@@ -66,7 +66,7 @@ namespace Glb {
 		virtual glm::vec3 worldToSelf(const glm::vec3& pt) const;
 	};
 
-	// Zæ–¹å‘é€Ÿåº¦åˆ†é‡çš„ç½‘æ ¼æ•°æ®ç±»
+	// Z·½ÏòËÙ¶È·ÖÁ¿µÄÍø¸ñÊı¾İÀà
 	class GridData3dZ : public GridData3d
 	{
 	public:
@@ -77,7 +77,7 @@ namespace Glb {
 		virtual glm::vec3 worldToSelf(const glm::vec3& pt) const;
 	};
 
-	// ä½¿ç”¨ä¸‰æ¬¡æ’å€¼çš„ç½‘æ ¼æ•°æ®ç±»
+	// Ê¹ÓÃÈı´Î²åÖµµÄÍø¸ñÊı¾İÀà
 	class CubicGridData3d : public GridData3d
 	{
 	public:
@@ -87,7 +87,7 @@ namespace Glb {
 		virtual double interpolate(const glm::vec3& pt);
 
 	protected:
-		// ä¸‰æ¬¡æ’å€¼è¾…åŠ©å‡½æ•°
+		// Èı´Î²åÖµ¸¨Öúº¯Êı
 		double cubic(double q1, double q2, double q3, double q4, double t);
 		double interpX(int i, int j, int k, double fracty, double fractx);
 		double interpY(int i, int j, int k, double fracty);

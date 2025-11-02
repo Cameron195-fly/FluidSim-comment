@@ -5,7 +5,7 @@ namespace FluidSimulation
 {
 	namespace Eulerian2d
 	{
-		// é¡¶ç‚¹æ•°æ®:ä½ç½®ã€çº¹ç†åæ ‡å’Œé¢œè‰²
+		// ¶¥µãÊı¾İ:Î»ÖÃ¡¢ÎÆÀí×ø±êºÍÑÕÉ«
 		float vertices[]{
 			// position	//texcood   //color
 			0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
@@ -13,32 +13,32 @@ namespace FluidSimulation
 			0.0f, 0.0f, 1.0f, 1.0f, 0.0f,
 			0.0f, 0.0f, 0.0f, 1.0f, 0.0f};
 
-		// ç´¢å¼•æ•°æ®:å®šä¹‰ä¸¤ä¸ªä¸‰è§’å½¢
+		// Ë÷ÒıÊı¾İ:¶¨ÒåÁ½¸öÈı½ÇĞÎ
 		unsigned int indices[] = {
 			0, 1, 2, // first triangle
 			0, 2, 3	 // second triangle
 		};
 
-		// æ„é€ å‡½æ•°:åˆå§‹åŒ–OpenGLæ¸²æŸ“èµ„æº
+		// ¹¹Ôìº¯Êı:³õÊ¼»¯OpenGLäÖÈ¾×ÊÔ´
 		Renderer::Renderer()
 		{
-			// åŠ è½½ç€è‰²å™¨
+			// ¼ÓÔØ×ÅÉ«Æ÷
 			extern std::string shaderPath;
 			std::string vertShaderPath = shaderPath + "/DrawSmokeTexture2d.vert";
 			std::string fragShaderPath = shaderPath + "/DrawSmokeTexture2d.frag";
 			shader = new Glb::Shader();
 			shader->buildFromFile(vertShaderPath, fragShaderPath);
 
-			// åˆ›å»ºVAOã€VBOå’ŒEBO
+			// ´´½¨VAO¡¢VBOºÍEBO
 			glGenVertexArrays(1, &VAO);
 			glGenBuffers(1, &VBO);
 			glGenBuffers(1, &EBO);
 
-			// åˆ›å»ºå¸§ç¼“å†²å¯¹è±¡(FBO)
+			// ´´½¨Ö¡»º³å¶ÔÏó(FBO)
 			glGenFramebuffers(1, &FBO);
 			glBindFramebuffer(GL_FRAMEBUFFER, FBO);
 
-			// åˆ›å»ºå¹¶è®¾ç½®ç½‘æ ¼çº¹ç†
+			// ´´½¨²¢ÉèÖÃÍø¸ñÎÆÀí
 			glGenTextures(1, &textureGridID);
 			glBindTexture(GL_TEXTURE_2D, textureGridID);
 			glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, imageWidth, imageHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
@@ -47,16 +47,16 @@ namespace FluidSimulation
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_BORDER);
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_BORDER);
 
-			// å°†çº¹ç†é™„åŠ åˆ°å¸§ç¼“å†²
+			// ½«ÎÆÀí¸½¼Óµ½Ö¡»º³å
 			glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textureGridID, 0);
 
-			// åˆ›å»ºå¹¶è®¾ç½®æ¸²æŸ“ç¼“å†²å¯¹è±¡(RBO)
+			// ´´½¨²¢ÉèÖÃäÖÈ¾»º³å¶ÔÏó(RBO)
 			glGenRenderbuffers(1, &RBO);
 			glBindRenderbuffer(GL_RENDERBUFFER, RBO);
 			glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, imageWidth, imageHeight);
 			glBindRenderbuffer(GL_RENDERBUFFER, 0);
 
-			// å°†RBOé™„åŠ åˆ°å¸§ç¼“å†²
+			// ½«RBO¸½¼Óµ½Ö¡»º³å
 			glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, RBO);
 			if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
 			{
@@ -64,7 +64,7 @@ namespace FluidSimulation
 			}
 			glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
-			// è®¾ç½®OpenGLçŠ¶æ€
+			// ÉèÖÃOpenGL×´Ì¬
 			glDisable(GL_DEPTH_TEST);
 			glEnable(GL_BLEND);
 			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -74,19 +74,19 @@ namespace FluidSimulation
 			loadTexture();
 		}
 
-		// åŠ è½½çƒŸé›¾çº¹ç†
+		// ¼ÓÔØÑÌÎíÎÆÀí
 		void Renderer::loadTexture()
 		{
 			glGenTextures(1, &smokeTexture);
 			glBindTexture(GL_TEXTURE_2D, smokeTexture);
 			
-			// è®¾ç½®çº¹ç†å‚æ•°
+			// ÉèÖÃÎÆÀí²ÎÊı
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-			// åŠ è½½çº¹ç†å›¾åƒ
+			// ¼ÓÔØÎÆÀíÍ¼Ïñ
 			int width, height, nrChannels;
 			unsigned char *data = stbi_load((picturePath + "/white.png").c_str(), &width, &height, &nrChannels, 0);
 			if (data)
@@ -101,15 +101,15 @@ namespace FluidSimulation
 			stbi_image_free(data);
 		}
 
-		// ç»˜åˆ¶MACç½‘æ ¼
+		// »æÖÆMACÍø¸ñ
 		void Renderer::draw(MACGrid2d &mGrid)
 		{
-			// åƒç´ æ¨¡å¼ç»˜åˆ¶
+			// ÏñËØÄ£Ê½»æÖÆ
 			if (Eulerian2dPara::drawModel == 0)
 			{
 				std::vector<float> imageData;
 
-				// éå†æ¯ä¸ªåƒç´ 
+				// ±éÀúÃ¿¸öÏñËØ
 				for (int j = 1; j <= imageHeight; j++)
 				{
 					for (int i = 1; i <= imageWidth; i++)
@@ -118,14 +118,14 @@ namespace FluidSimulation
 						float pt_y = j * mGrid.mD.mMax[1] / (imageHeight);
 						glm::vec2 pt(pt_x, pt_y);
 						
-						// å¦‚æœæ˜¯å›ºä½“,è®¾ç½®ä¸ºç»¿è‰²
+						// Èç¹ûÊÇ¹ÌÌå,ÉèÖÃÎªÂÌÉ«
 						if (mGrid.inSolid(pt)) {
 							imageData.push_back(0);
 							imageData.push_back(1);
 							imageData.push_back(0);
 						}
 						else {
-							// å¦åˆ™æ ¹æ®å¯†åº¦è®¾ç½®é¢œè‰²
+							// ·ñÔò¸ù¾İÃÜ¶ÈÉèÖÃÑÕÉ«
 							glm::vec4 color = mGrid.getRenderColor(pt);
 							imageData.push_back(color.x * Eulerian2dPara::contrast);
 							imageData.push_back(color.y * Eulerian2dPara::contrast);
@@ -134,7 +134,7 @@ namespace FluidSimulation
 					}
 				}
 
-				// åˆ›å»ºå¹¶è®¾ç½®åƒç´ çº¹ç†
+				// ´´½¨²¢ÉèÖÃÏñËØÎÆÀí
 				glGenTextures(1, &texturePixelID);
 				glBindTexture(GL_TEXTURE_2D, texturePixelID);
 				glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
@@ -145,7 +145,7 @@ namespace FluidSimulation
 				glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, imageWidth, imageHeight, 0, GL_RGB, GL_FLOAT, imageData.data());
 				glBindTexture(GL_TEXTURE_2D, 0);
 			}
-			// ç½‘æ ¼æ¨¡å¼ç»˜åˆ¶
+			// Íø¸ñÄ£Ê½»æÖÆ
 			else
 			{
 				glBindFramebuffer(GL_FRAMEBUFFER, FBO);
@@ -156,12 +156,12 @@ namespace FluidSimulation
 				float dt_x = mGrid.mU.mMax[0] / (Eulerian2dPara::gridNum);
 				float dt_y = mGrid.mV.mMax[1] / (Eulerian2dPara::gridNum);
 
-				// éå†æ¯ä¸ªç½‘æ ¼å•å…ƒ
+				// ±éÀúÃ¿¸öÍø¸ñµ¥Ôª
 				for (int j = Eulerian2dPara::gridNum; j >= 1; j--)
 				{
 					for (int i = Eulerian2dPara::gridNum; i >= 1; i--)
 					{
-						// è®¡ç®—ç½‘æ ¼å•å…ƒçš„é¡¶ç‚¹ä½ç½®å’Œå¯†åº¦å€¼
+						// ¼ÆËãÍø¸ñµ¥ÔªµÄ¶¥µãÎ»ÖÃºÍÃÜ¶ÈÖµ
 						float pt_x = i * mGrid.mD.mMax[0] / (Eulerian2dPara::gridNum);
 						float pt_y = j * mGrid.mD.mMax[1] / (Eulerian2dPara::gridNum);
 
@@ -181,21 +181,21 @@ namespace FluidSimulation
 						vertices[16] = pt_y + dt_y / 2;
 						vertices[19] = mGrid.getDensity(glm::vec2(vertices[15], vertices[16]));
 
-						// è½¬æ¢åˆ°NDCåæ ‡ç³»
+						// ×ª»»µ½NDC×ø±êÏµ
 						for (int k = 0; k <= 15; k += 5)
 						{
 							vertices[k] = (vertices[k] / mGrid.mU.mMax[0]) * 2 - 1;
 								vertices[k + 1] = (vertices[k + 1] / mGrid.mV.mMax[1]) * 2 - 1;
 						}
 
-						// è®¾ç½®é¡¶ç‚¹æ•°æ®
+						// ÉèÖÃ¶¥µãÊı¾İ
 						glBindVertexArray(VAO);
 						glBindBuffer(GL_ARRAY_BUFFER, VBO);
 						glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
 						glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
 						glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 						
-						// è®¾ç½®é¡¶ç‚¹å±æ€§
+						// ÉèÖÃ¶¥µãÊôĞÔ
 						glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)0);
 						glEnableVertexAttribArray(0);
 						glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void *)(2 * sizeof(float)));
@@ -204,7 +204,7 @@ namespace FluidSimulation
 						glEnableVertexAttribArray(2);
 						glBindVertexArray(0);
 
-						// ç»˜åˆ¶ç½‘æ ¼å•å…ƒ
+						// »æÖÆÍø¸ñµ¥Ôª
 						shader->use();
 						glBindTexture(GL_TEXTURE_2D, smokeTexture);
 						glUniform1i(glGetUniformLocation(shader->getId(), "mTexture"), 0);
@@ -218,14 +218,14 @@ namespace FluidSimulation
 			}
 		}
 
-		// è·å–æ¸²æŸ“ç»“æœçš„çº¹ç†ID
+		// »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
 		GLuint Renderer::getTextureID()
 		{
 			if (Eulerian2dPara::drawModel == 0)
 			{
-				return texturePixelID;  // åƒç´ æ¨¡å¼
+				return texturePixelID;  // ÏñËØÄ£Ê½
 			}
-			return textureGridID;  // ç½‘æ ¼æ¨¡å¼
+			return textureGridID;  // Íø¸ñÄ£Ê½
 		}
 	}
 }

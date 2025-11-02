@@ -14,14 +14,14 @@ namespace FluidSimulation
 {
     namespace Lagrangian2d
     {
-        // æ‹‰æ ¼æœ—æ—¥æ³•æµä½“æ¨¡æ‹Ÿç»„ä»¶ç±»
-        // ç®¡ç†ç²’å­ç³»ç»Ÿã€æ±‚è§£å™¨å’Œæ¸²æŸ“å™¨
+        // À­¸ñÀÊÈÕ·¨Á÷ÌåÄ£Äâ×é¼şÀà
+        // ¹ÜÀíÁ£×ÓÏµÍ³¡¢Çó½âÆ÷ºÍäÖÈ¾Æ÷
         class Lagrangian2dComponent : public Glb::Component
         {
         public:
-            Renderer *renderer;        // æ¸²æŸ“å™¨
-            Solver *solver;            // æ±‚è§£å™¨
-            ParticleSystem2d *ps;      // ç²’å­ç³»ç»Ÿ
+            Renderer *renderer;        // äÖÈ¾Æ÷
+            Solver *solver;            // Çó½âÆ÷
+            ParticleSystem2d *ps;      // Á£×ÓÏµÍ³
 
             Lagrangian2dComponent(char *description, int id)
             {
@@ -32,10 +32,10 @@ namespace FluidSimulation
                 ps = NULL;
             }
 
-            virtual void shutDown();           // å…³é—­ç»„ä»¶,é‡Šæ”¾èµ„æº
-            virtual void init();               // åˆå§‹åŒ–ç»„ä»¶
-            virtual void simulate();           // æ‰§è¡Œä¸€æ­¥æ¨¡æ‹Ÿ
-            virtual GLuint getRenderedTexture();  // è·å–æ¸²æŸ“ç»“æœ
+            virtual void shutDown();           // ¹Ø±Õ×é¼ş,ÊÍ·Å×ÊÔ´
+            virtual void init();               // ³õÊ¼»¯×é¼ş
+            virtual void simulate();           // Ö´ĞĞÒ»²½Ä£Äâ
+            virtual GLuint getRenderedTexture();  // »ñÈ¡äÖÈ¾½á¹û
         };
     }
 }

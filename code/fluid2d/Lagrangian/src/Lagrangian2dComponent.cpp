@@ -1,6 +1,6 @@
 /**
- * Lagrangian2dComponent.cpp: 2Dæ‹‰æ ¼æœ—æ—¥æµä½“ç»„ä»¶å®ç°æ–‡ä»¶
- * å®ç°ç»„ä»¶çš„åˆå§‹åŒ–ã€ä»¿çœŸå’Œæ¸²æŸ“åŠŸèƒ½
+ * Lagrangian2dComponent.cpp: 2DÀ­¸ñÀÊÈÕÁ÷Ìå×é¼şÊµÏÖÎÄ¼ş
+ * ÊµÏÖ×é¼şµÄ³õÊ¼»¯¡¢·ÂÕæºÍäÖÈ¾¹¦ÄÜ
  */
 
 #include "Lagrangian2dComponent.h"
@@ -10,7 +10,7 @@ namespace FluidSimulation
     namespace Lagrangian2d
     {
         /**
-         * å…³é—­ç»„ä»¶ï¼Œé‡Šæ”¾èµ„æº
+         * ¹Ø±Õ×é¼ş£¬ÊÍ·Å×ÊÔ´
          */
         void Lagrangian2dComponent::shutDown()
         {
@@ -21,8 +21,8 @@ namespace FluidSimulation
         }
 
         /**
-         * åˆå§‹åŒ–ç»„ä»¶
-         * åˆ›å»ºæ¸²æŸ“å™¨ã€ç²’å­ç³»ç»Ÿå’Œæ±‚è§£å™¨
+         * ³õÊ¼»¯×é¼ş
+         * ´´½¨äÖÈ¾Æ÷¡¢Á£×ÓÏµÍ³ºÍÇó½âÆ÷
          */
         void Lagrangian2dComponent::init()
         {

@@ -13,13 +13,13 @@
 
 namespace FluidSimulation {
     namespace Eulerian3d {
-        // æ¬§æ‹‰æ³•æµä½“æ¨¡æ‹Ÿç»„ä»¶ç±»
-        // ç®¡ç†MACç½‘æ ¼ã€æ±‚è§£å™¨å’Œæ¸²æŸ“å™¨
+        // Å·À­·¨Á÷ÌåÄ£Äâ×é¼şÀà
+        // ¹ÜÀíMACÍø¸ñ¡¢Çó½âÆ÷ºÍäÖÈ¾Æ÷
         class Eulerian3dComponent : public Glb::Component {
         public:
-            Renderer* renderer;    // æ¸²æŸ“å™¨
-            Solver* solver;        // æ±‚è§£å™¨
-            MACGrid3d* grid;      // MACç½‘æ ¼
+            Renderer* renderer;    // äÖÈ¾Æ÷
+            Solver* solver;        // Çó½âÆ÷
+            MACGrid3d* grid;      // MACÍø¸ñ
 
             Eulerian3dComponent(char* description, int id) {
                 this->description = description;
@@ -29,10 +29,10 @@ namespace FluidSimulation {
                 grid = NULL;
             }
 
-            virtual void shutDown();           // å…³é—­ç»„ä»¶,é‡Šæ”¾èµ„æº
-            virtual void init();               // åˆå§‹åŒ–ç»„ä»¶
-            virtual void simulate();           // æ‰§è¡Œä¸€æ­¥æ¨¡æ‹Ÿ
-            virtual GLuint getRenderedTexture();  // è·å–æ¸²æŸ“ç»“æœ
+            virtual void shutDown();           // ¹Ø±Õ×é¼ş,ÊÍ·Å×ÊÔ´
+            virtual void init();               // ³õÊ¼»¯×é¼ş
+            virtual void simulate();           // Ö´ĞĞÒ»²½Ä£Äâ
+            virtual GLuint getRenderedTexture();  // »ñÈ¡äÖÈ¾½á¹û
         };
     }
 }

@@ -14,62 +14,62 @@
 
 namespace FluidSimulation {
 	namespace Eulerian3d {
-		// æ¬§æ‹‰æ³•æµä½“æ¸²æŸ“å™¨ç±»
-		// è´Ÿè´£å°†ä¸‰ç»´MACç½‘æ ¼ä¸­çš„æµä½“æ•°æ®å¯è§†åŒ–
+		// Å·À­·¨Á÷ÌåäÖÈ¾Æ÷Àà
+		// ¸ºÔğ½«ÈıÎ¬MACÍø¸ñÖĞµÄÁ÷ÌåÊı¾İ¿ÉÊÓ»¯
 		class Renderer {
 		public:
 			Renderer(MACGrid3d& grid);
 
-			void loadTexture();                   // åŠ è½½çº¹ç†
-			void resetVertices(float x, float y, float z);  // é‡ç½®é¡¶ç‚¹æ•°æ®
-			void draw();                          // ç»˜åˆ¶æ•´ä¸ªåœºæ™¯
-			void drawOneSheet();                  // ç»˜åˆ¶å•å±‚åˆ‡ç‰‡
-			void drawOneSheetXY();                // ç»˜åˆ¶XYå¹³é¢åˆ‡ç‰‡
-			void drawOneSheetYZ();                // ç»˜åˆ¶YZå¹³é¢åˆ‡ç‰‡
-			void drawOneSheetXZ();                // ç»˜åˆ¶XZå¹³é¢åˆ‡ç‰‡
-			void drawXYSheets();                  // ç»˜åˆ¶å¤šå±‚XYåˆ‡ç‰‡
-			void drawYZSheets();                  // ç»˜åˆ¶å¤šå±‚YZåˆ‡ç‰‡
-			void drawXZSheets();                  // ç»˜åˆ¶å¤šå±‚XZåˆ‡ç‰‡
+			void loadTexture();                   // ¼ÓÔØÎÆÀí
+			void resetVertices(float x, float y, float z);  // ÖØÖÃ¶¥µãÊı¾İ
+			void draw();                          // »æÖÆÕû¸ö³¡¾°
+			void drawOneSheet();                  // »æÖÆµ¥²ãÇĞÆ¬
+			void drawOneSheetXY();                // »æÖÆXYÆ½ÃæÇĞÆ¬
+			void drawOneSheetYZ();                // »æÖÆYZÆ½ÃæÇĞÆ¬
+			void drawOneSheetXZ();                // »æÖÆXZÆ½ÃæÇĞÆ¬
+			void drawXYSheets();                  // »æÖÆ¶à²ãXYÇĞÆ¬
+			void drawYZSheets();                  // »æÖÆ¶à²ãYZÇĞÆ¬
+			void drawXZSheets();                  // »æÖÆ¶à²ãXZÇĞÆ¬
 
-			GLuint getTextureID();                // è·å–æ¸²æŸ“ç»“æœçš„çº¹ç†ID
+			GLuint getTextureID();                // »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
 
 		private:
-			GLuint textureID = 0;                 // æ¸²æŸ“çº¹ç†ID
-			GLuint smokeTexture = 0;              // çƒŸé›¾çº¹ç†ID
+			GLuint textureID = 0;                 // äÖÈ¾ÎÆÀíID
+			GLuint smokeTexture = 0;              // ÑÌÎíÎÆÀíID
 
-			float eps = 0.05f;                    // è¾¹ç•Œåç§»é‡
+			float eps = 0.05f;                    // ±ß½çÆ«ÒÆÁ¿
 
-			// ä¸åŒå¹³é¢çš„é¡¶ç‚¹æ•°ç»„å¯¹è±¡
-			GLuint VAO_XY;                        // XYå¹³é¢VAO
-			GLuint VBO_XY;                        // XYå¹³é¢VBO
-			GLuint VAO_YZ;                        // YZå¹³é¢VAO
-			GLuint VBO_YZ;                        // YZå¹³é¢VBO
-			GLuint VAO_XZ;                        // XZå¹³é¢VAO
-			GLuint VBO_XZ;                        // XZå¹³é¢VBO
+			// ²»Í¬Æ½ÃæµÄ¶¥µãÊı×é¶ÔÏó
+			GLuint VAO_XY;                        // XYÆ½ÃæVAO
+			GLuint VBO_XY;                        // XYÆ½ÃæVBO
+			GLuint VAO_YZ;                        // YZÆ½ÃæVAO
+			GLuint VBO_YZ;                        // YZÆ½ÃæVBO
+			GLuint VAO_XZ;                        // XZÆ½ÃæVAO
+			GLuint VBO_XZ;                        // XZÆ½ÃæVBO
 
-			// é€šç”¨æ¸²æŸ“å¯¹è±¡
-			GLuint VAO = 0;                       // é¡¶ç‚¹æ•°ç»„å¯¹è±¡
-			GLuint VBO = 0;                       // é¡¶ç‚¹ç¼“å†²å¯¹è±¡
-			GLuint EBO = 0;                       // ç´¢å¼•ç¼“å†²å¯¹è±¡
-			GLuint FBO = 0;                       // å¸§ç¼“å†²å¯¹è±¡
-			GLuint RBO = 0;                       // æ¸²æŸ“ç¼“å†²å¯¹è±¡
+			// Í¨ÓÃäÖÈ¾¶ÔÏó
+			GLuint VAO = 0;                       // ¶¥µãÊı×é¶ÔÏó
+			GLuint VBO = 0;                       // ¶¥µã»º³å¶ÔÏó
+			GLuint EBO = 0;                       // Ë÷Òı»º³å¶ÔÏó
+			GLuint FBO = 0;                       // Ö¡»º³å¶ÔÏó
+			GLuint RBO = 0;                       // äÖÈ¾»º³å¶ÔÏó
 
-			// åƒç´ åˆ†è¾¨ç‡
+			// ÏñËØ·Ö±æÂÊ
 			int pixelX = (float)Eulerian3dPara::theDim3d[0] / Eulerian3dPara::theDim3d[2] * 200;
 			int pixelY = 200;
 			int pixelZ = 200;
 
-			// é¡¶ç‚¹æ•°æ®
-			float* dataXY;                        // XYå¹³é¢é¡¶ç‚¹æ•°æ®
-			float* dataYZ;                        // YZå¹³é¢é¡¶ç‚¹æ•°æ®
-			float* dataXZ;                        // XZå¹³é¢é¡¶ç‚¹æ•°æ®
+			// ¶¥µãÊı¾İ
+			float* dataXY;                        // XYÆ½Ãæ¶¥µãÊı¾İ
+			float* dataYZ;                        // YZÆ½Ãæ¶¥µãÊı¾İ
+			float* dataXZ;                        // XZÆ½Ãæ¶¥µãÊı¾İ
 
-			// ç€è‰²å™¨å’Œå®¹å™¨
-			Glb::Shader* pixelShader;             // åƒç´ ç€è‰²å™¨
-			Glb::Shader* gridShader;              // ç½‘æ ¼ç€è‰²å™¨
-			Glb::Container* container;            // å®¹å™¨å¯¹è±¡
+			// ×ÅÉ«Æ÷ºÍÈİÆ÷
+			Glb::Shader* pixelShader;             // ÏñËØ×ÅÉ«Æ÷
+			Glb::Shader* gridShader;              // Íø¸ñ×ÅÉ«Æ÷
+			Glb::Container* container;            // ÈİÆ÷¶ÔÏó
 
-			MACGrid3d& mGrid;                     // MACç½‘æ ¼å¼•ç”¨
+			MACGrid3d& mGrid;                     // MACÍø¸ñÒıÓÃ
 		};
 	}
 }

@@ -1,6 +1,6 @@
 /**
- * InspectorView.cpp: æ£€è§†å™¨è§†å›¾å®ç°æ–‡ä»¶
- * æ˜¾ç¤ºå’Œç¼–è¾‘æµä½“æ¨¡æ‹Ÿå‚æ•°
+ * InspectorView.cpp: ¼ìÊÓÆ÷ÊÓÍ¼ÊµÏÖÎÄ¼ş
+ * ÏÔÊ¾ºÍ±à¼­Á÷ÌåÄ£Äâ²ÎÊı
  */
 
 #include "InspectorView.h"
@@ -8,48 +8,48 @@
 namespace FluidSimulation
 {
 	/**
-	 * é»˜è®¤æ„é€ å‡½æ•°
+	 * Ä¬ÈÏ¹¹Ôìº¯Êı
 	 */
 	InspectorView::InspectorView()
 	{
-		// é»˜è®¤æ„é€ å‡½æ•°
+		// Ä¬ÈÏ¹¹Ôìº¯Êı
 	}
 
 	/**
-	 * æ„é€ å‡½æ•°
-	 * @param window GLFWçª—å£
+	 * ¹¹Ôìº¯Êı
+	 * @param window GLFW´°¿Ú
 	 */
 	InspectorView::InspectorView(GLFWwindow *window)
 	{
-		// ä¿å­˜çª—å£æŒ‡é’ˆå¹¶åˆå§‹åŒ–
+		// ±£´æ´°¿ÚÖ¸Õë²¢³õÊ¼»¯
 		this->window = window;
 		showID = false;
 	}
 
 	/**
-	 * æ˜¾ç¤ºæ£€è§†å™¨è§†å›¾
-	 * æ˜¾ç¤ºæ¨¡æ‹Ÿæ–¹æ³•é€‰æ‹©ã€æ§åˆ¶æŒ‰é’®å’Œå‚æ•°ç¼–è¾‘ç•Œé¢
+	 * ÏÔÊ¾¼ìÊÓÆ÷ÊÓÍ¼
+	 * ÏÔÊ¾Ä£Äâ·½·¨Ñ¡Ôñ¡¢¿ØÖÆ°´Å¥ºÍ²ÎÊı±à¼­½çÃæ
 	 */
 	void InspectorView::display()
 	{
-		// åˆ›å»ºæ£€è§†å™¨çª—å£
+		// ´´½¨¼ìÊÓÆ÷´°¿Ú
 		ImGui::Begin("Inspector", NULL, ImGuiWindowFlags_NoCollapse);
 
-		// è®¾ç½®UIæ ·å¼
+		// ÉèÖÃUIÑùÊ½
 		ImGui::PushItemWidth(200);
 		ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(20.0f, 7.0f));
 
-		// æ˜¾ç¤ºæ¨¡æ‹Ÿæ–¹æ³•é€‰æ‹©ä¸‹æ‹‰æ¡†
+		// ÏÔÊ¾Ä£Äâ·½·¨Ñ¡ÔñÏÂÀ­¿ò
 		ImGui::Text("Simulation Method:");
 		if (ImGui::BeginCombo("methods", Manager::getInstance().getMethod() == NULL ? NULL : Manager::getInstance().getMethod()->description))
 		{
-			// åˆ—å‡ºæ‰€æœ‰å¯ç”¨çš„æ¨¡æ‹Ÿæ–¹æ³•
+			// ÁĞ³öËùÓĞ¿ÉÓÃµÄÄ£Äâ·½·¨
 			for (int i = 0; i < methodComponents.size(); i++)
 			{
 				bool is_selected = (Manager::getInstance().getMethod() == methodComponents[i]);
 				if (ImGui::Selectable(methodComponents[i]->description, is_selected))
 				{
-					// åˆ‡æ¢æ¨¡æ‹Ÿæ–¹æ³•
+					// ÇĞ»»Ä£Äâ·½·¨
 					if (Manager::getInstance().getMethod() != methodComponents[i])
 					{
 						if (Manager::getInstance().getMethod() != NULL)
@@ -67,7 +67,7 @@ namespace FluidSimulation
 			ImGui::EndCombo();
 		}
 
-		// æ˜¾ç¤ºæ§åˆ¶æŒ‰é’®
+		// ÏÔÊ¾¿ØÖÆ°´Å¥
 		ImGui::SetNextItemWidth(300);
 		if (ImGui::Button(simulating ? "Stop" : "Continue"))
 		{

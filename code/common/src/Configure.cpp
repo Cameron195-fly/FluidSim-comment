@@ -1,120 +1,120 @@
 #include "Configure.h"
 
-// ç³»ç»Ÿé…ç½®å‚æ•°
-int imageWidth = 600;       // æ¸²æŸ“åˆ†è¾¨ç‡å®½åº¦
-int imageHeight = 600;      // æ¸²æŸ“åˆ†è¾¨ç‡é«˜åº¦
+// ÏµÍ³ÅäÖÃ²ÎÊı
+int imageWidth = 600;       // äÖÈ¾·Ö±æÂÊ¿í¶È
+int imageHeight = 600;      // äÖÈ¾·Ö±æÂÊ¸ß¶È
 
-int windowWidth = 1080;     // çª—å£é»˜è®¤å®½åº¦
-int windowHeight = 960;     // çª—å£é»˜è®¤é«˜åº¦
+int windowWidth = 1080;     // ´°¿ÚÄ¬ÈÏ¿í¶È
+int windowHeight = 960;     // ´°¿ÚÄ¬ÈÏ¸ß¶È
 
-float fontSize = 16.0f;     // å­—ä½“å¤§å°
+float fontSize = 16.0f;     // ×ÖÌå´óĞ¡
 
-bool simulating = false;    // æ¨¡æ‹ŸçŠ¶æ€ï¼Œç”¨äºåˆ‡æ¢æš‚åœ
+bool simulating = false;    // Ä£Äâ×´Ì¬£¬ÓÃÓÚÇĞ»»ÔİÍ£
 
-// 2Dæ¬§æ‹‰æ–¹æ³•ç›¸å…³å‚æ•°
+// 2DÅ·À­·½·¨Ïà¹Ø²ÎÊı
 namespace Eulerian2dPara
 {
-    // MACç½‘æ ¼å‚æ•°
-    int theDim2d[2] = {100, 100};   // ç½‘æ ¼ç»´åº¦
-    float theCellSize2d = 0.5;      // ç½‘æ ¼å•å…ƒå¤§å°
+    // MACÍø¸ñ²ÎÊı
+    int theDim2d[2] = {100, 100};   // Íø¸ñÎ¬¶È
+    float theCellSize2d = 0.5;      // Íø¸ñµ¥Ôª´óĞ¡
     
-    // çƒŸé›¾æºçš„é…ç½®å‚æ•°
+    // ÑÌÎíÔ´µÄÅäÖÃ²ÎÊı
     std::vector<SourceSmoke> source = {
-        {   // æºçš„ä½ç½®                      // åˆå§‹é€Ÿåº¦           // å¯†åº¦  // æ¸©åº¦
+        {   // Ô´µÄÎ»ÖÃ                      // ³õÊ¼ËÙ¶È           // ÃÜ¶È  // ÎÂ¶È
             glm::ivec2(theDim2d[0] / 3, 0), glm::vec2(0.0f, 1.0f), 1.0f, 1.0f
         }
     };
 
-    bool addSolid = true;           // æ˜¯å¦æ·»åŠ å›ºä½“è¾¹ç•Œ
+    bool addSolid = true;           // ÊÇ·ñÌí¼Ó¹ÌÌå±ß½ç
 
-    // æ¸²æŸ“å™¨è®¾ç½®
-    float contrast = 1;             // å¯¹æ¯”åº¦
-    int drawModel = 0;             // ç»˜åˆ¶æ¨¡å¼
-    int gridNum = theDim2d[0];     // ç½‘æ ¼æ•°é‡
+    // äÖÈ¾Æ÷ÉèÖÃ
+    float contrast = 1;             // ¶Ô±È¶È
+    int drawModel = 0;             // »æÖÆÄ£Ê½
+    int gridNum = theDim2d[0];     // Íø¸ñÊıÁ¿
 
-    // æ±‚è§£å™¨è®¾ç½®
-    float dt = 0.01;               // æ—¶é—´æ­¥é•¿
-    float airDensity = 1.3;        // ç©ºæ°”å¯†åº¦
-    float ambientTemp = 0.0;       // ç¯å¢ƒæ¸©åº¦
-    float boussinesqAlpha = 500.0; // BoussinesqåŠ›å…¬å¼ä¸­çš„alphaå‚æ•°
-    float boussinesqBeta = 2500.0; // BoussinesqåŠ›å…¬å¼ä¸­çš„betaå‚æ•°
+    // Çó½âÆ÷ÉèÖÃ
+    float dt = 0.01;               // Ê±¼ä²½³¤
+    float airDensity = 1.3;        // ¿ÕÆøÃÜ¶È
+    float ambientTemp = 0.0;       // »·¾³ÎÂ¶È
+    float boussinesqAlpha = 500.0; // BoussinesqÁ¦¹«Ê½ÖĞµÄalpha²ÎÊı
+    float boussinesqBeta = 2500.0; // BoussinesqÁ¦¹«Ê½ÖĞµÄbeta²ÎÊı
 }
 
-// 3Dæ¬§æ‹‰æ–¹æ³•ç›¸å…³å‚æ•°
+// 3DÅ·À­·½·¨Ïà¹Ø²ÎÊı
 namespace Eulerian3dPara
 {
-    // MACç½‘æ ¼å‚æ•°
-    int theDim3d[3] = {12, 36, 36}; // ç½‘æ ¼ç»´åº¦(ç¡®ä¿ x <= y = z)
-    float theCellSize3d = 0.5;      // ç½‘æ ¼å•å…ƒå¤§å°
+    // MACÍø¸ñ²ÎÊı
+    int theDim3d[3] = {12, 36, 36}; // Íø¸ñÎ¬¶È(È·±£ x <= y = z)
+    float theCellSize3d = 0.5;      // Íø¸ñµ¥Ôª´óĞ¡
     std::vector<SourceSmoke> source = {
         {glm::ivec3(theDim3d[0] / 2, theDim3d[1] / 2, 0), glm::vec3(0.0f, 0.0f, 1.0f), 1.0f, 1.0f}
     };
-    bool addSolid = true;           // æ˜¯å¦æ·»åŠ å›ºä½“è¾¹ç•Œ
+    bool addSolid = true;           // ÊÇ·ñÌí¼Ó¹ÌÌå±ß½ç
 
-    // æ¸²æŸ“å™¨è®¾ç½®
-    float contrast = 1;             // å¯¹æ¯”åº¦
-    bool oneSheet = true;           // æ˜¯å¦åªæ˜¾ç¤ºä¸€ä¸ªåˆ‡ç‰‡
-    float distanceX = 0.51;         // Xè½´åˆ‡ç‰‡ä½ç½®
-    float distanceY = 0.51;         // Yè½´åˆ‡ç‰‡ä½ç½®
-    float distanceZ = 0.985;        // Zè½´åˆ‡ç‰‡ä½ç½®
-    bool xySheetsON = true;         // æ˜¯å¦æ˜¾ç¤ºXYå¹³é¢åˆ‡ç‰‡
-    bool yzSheetsON = true;         // æ˜¯å¦æ˜¾ç¤ºYZå¹³é¢åˆ‡ç‰‡
-    bool xzSheetsON = true;         // æ˜¯å¦æ˜¾ç¤ºXZå¹³é¢åˆ‡ç‰‡
-    int drawModel = 0;              // ç»˜åˆ¶æ¨¡å¼
-    int gridNumX = (int)((float)theDim3d[0] / theDim3d[2] * 100);  // Xè½´ç½‘æ ¼æ•°
-    int gridNumY = (int)((float)theDim3d[1] / theDim3d[2] * 100);  // Yè½´ç½‘æ ¼æ•°
-    int gridNumZ = 100;             // Zè½´ç½‘æ ¼æ•°
-    int xySheetsNum = 3;            // XYå¹³é¢åˆ‡ç‰‡æ•°é‡
-    int yzSheetsNum = 3;            // YZå¹³é¢åˆ‡ç‰‡æ•°é‡
-    int xzSheetsNum = 3;            // XZå¹³é¢åˆ‡ç‰‡æ•°é‡
+    // äÖÈ¾Æ÷ÉèÖÃ
+    float contrast = 1;             // ¶Ô±È¶È
+    bool oneSheet = true;           // ÊÇ·ñÖ»ÏÔÊ¾Ò»¸öÇĞÆ¬
+    float distanceX = 0.51;         // XÖáÇĞÆ¬Î»ÖÃ
+    float distanceY = 0.51;         // YÖáÇĞÆ¬Î»ÖÃ
+    float distanceZ = 0.985;        // ZÖáÇĞÆ¬Î»ÖÃ
+    bool xySheetsON = true;         // ÊÇ·ñÏÔÊ¾XYÆ½ÃæÇĞÆ¬
+    bool yzSheetsON = true;         // ÊÇ·ñÏÔÊ¾YZÆ½ÃæÇĞÆ¬
+    bool xzSheetsON = true;         // ÊÇ·ñÏÔÊ¾XZÆ½ÃæÇĞÆ¬
+    int drawModel = 0;              // »æÖÆÄ£Ê½
+    int gridNumX = (int)((float)theDim3d[0] / theDim3d[2] * 100);  // XÖáÍø¸ñÊı
+    int gridNumY = (int)((float)theDim3d[1] / theDim3d[2] * 100);  // YÖáÍø¸ñÊı
+    int gridNumZ = 100;             // ZÖáÍø¸ñÊı
+    int xySheetsNum = 3;            // XYÆ½ÃæÇĞÆ¬ÊıÁ¿
+    int yzSheetsNum = 3;            // YZÆ½ÃæÇĞÆ¬ÊıÁ¿
+    int xzSheetsNum = 3;            // XZÆ½ÃæÇĞÆ¬ÊıÁ¿
 
-    // æ±‚è§£å™¨è®¾ç½®
-    float dt = 0.01;                // æ—¶é—´æ­¥é•¿
-    float airDensity = 1.3;         // ç©ºæ°”å¯†åº¦
-    float ambientTemp = 0.0;        // ç¯å¢ƒæ¸©åº¦
-    float boussinesqAlpha = 500.0;  // BoussinesqåŠ›å…¬å¼ä¸­çš„alphaå‚æ•°
-    float boussinesqBeta = 2500.0;  // BoussinesqåŠ›å…¬å¼ä¸­çš„betaå‚æ•°
+    // Çó½âÆ÷ÉèÖÃ
+    float dt = 0.01;                // Ê±¼ä²½³¤
+    float airDensity = 1.3;         // ¿ÕÆøÃÜ¶È
+    float ambientTemp = 0.0;        // »·¾³ÎÂ¶È
+    float boussinesqAlpha = 500.0;  // BoussinesqÁ¦¹«Ê½ÖĞµÄalpha²ÎÊı
+    float boussinesqBeta = 2500.0;  // BoussinesqÁ¦¹«Ê½ÖĞµÄbeta²ÎÊı
 }
 
-// 2Dæ‹‰æ ¼æœ—æ—¥æ–¹æ³•ç›¸å…³å‚æ•°
+// 2DÀ­¸ñÀÊÈÕ·½·¨Ïà¹Ø²ÎÊı
 namespace Lagrangian2dPara
 {
-    // ç¼©æ”¾ç³»æ•°
+    // Ëõ·ÅÏµÊı
     float scale = 2;
 
-    // æµä½“å—åˆå§‹é…ç½®
+    // Á÷Ìå¿é³õÊ¼ÅäÖÃ
     std::vector<FluidBlock> fluidBlocks = {
-        {   // å·¦ä¸‹è§’åæ ‡             // å³ä¸Šè§’åæ ‡           // åˆå§‹é€Ÿåº¦              // ç²’å­é—´è·
+        {   // ×óÏÂ½Ç×ø±ê             // ÓÒÉÏ½Ç×ø±ê           // ³õÊ¼ËÙ¶È              // Á£×Ó¼ä¾à
             glm::vec2(-0.4f, -0.4f), glm::vec2(0.4f, 0.4f), glm::vec2(0.0f, 0.0f), 0.02f
         }
     };
 
-    // æ±‚è§£å™¨è®¾ç½®
-    float dt = 0.0016;              // æ—¶é—´æ­¥é•¿
-    int substep = 1;                // å­æ­¥æ•°
-    float maxVelocity = 10;         // æœ€å¤§å…è®¸é€Ÿåº¦
-    float velocityAttenuation = 0.7; // ç¢°æ’åçš„é€Ÿåº¦è¡°å‡ç³»æ•°
-    float eps = 1e-5;               // ä¸€ä¸ªå¾ˆå°çš„è·ç¦»ï¼Œç”¨äºè¾¹ç•Œå¤„ç†ï¼Œé˜²æ­¢ç²’å­ç©¿è¿‡è¾¹ç•Œ
+    // Çó½âÆ÷ÉèÖÃ
+    float dt = 0.0016;              // Ê±¼ä²½³¤
+    int substep = 1;                // ×Ó²½Êı
+    float maxVelocity = 10;         // ×î´óÔÊĞíËÙ¶È
+    float velocityAttenuation = 0.7; // Åö×²ºóµÄËÙ¶ÈË¥¼õÏµÊı
+    float eps = 1e-5;               // Ò»¸öºÜĞ¡µÄ¾àÀë£¬ÓÃÓÚ±ß½ç´¦Àí£¬·ÀÖ¹Á£×Ó´©¹ı±ß½ç
 
-    // ç²’å­ç³»ç»Ÿå‚æ•°
-    float supportRadius = 0.04;      // åœ¨æ­¤åŠå¾„å†…çš„ç›¸é‚»ç²’å­ä¼šå¯¹å½“å‰ç²’å­äº§ç”Ÿå½±å“
-    float particleRadius = 0.01;     // ç²’å­çš„åŠå¾„
-    float particleDiameter = particleRadius * 2.0;  // ç²’å­ç›´å¾„
-    float gravityX = 0.0f;          // xè½´ä¸Šçš„åŠ é€Ÿåº¦
-    float gravityY = 9.8f;          // yè½´ä¸Šçš„åŠ é€Ÿåº¦
-    float density = 1000.0f;        // æµä½“å¯†åº¦
-    float stiffness = 70.0f;        // åˆšåº¦
-    float exponent = 7.0f;          // å‹åŠ›è®¡ç®—å…¬å¼ä¸­çš„æŒ‡æ•°
-    float viscosity = 0.03f;        // ç²˜åº¦
+    // Á£×ÓÏµÍ³²ÎÊı
+    float supportRadius = 0.04;      // ÔÚ´Ë°ë¾¶ÄÚµÄÏàÁÚÁ£×Ó»á¶Ôµ±Ç°Á£×Ó²úÉúÓ°Ïì
+    float particleRadius = 0.01;     // Á£×ÓµÄ°ë¾¶
+    float particleDiameter = particleRadius * 2.0;  // Á£×ÓÖ±¾¶
+    float gravityX = 0.0f;          // xÖáÉÏµÄ¼ÓËÙ¶È
+    float gravityY = 9.8f;          // yÖáÉÏµÄ¼ÓËÙ¶È
+    float density = 1000.0f;        // Á÷ÌåÃÜ¶È
+    float stiffness = 70.0f;        // ¸Õ¶È
+    float exponent = 7.0f;          // Ñ¹Á¦¼ÆËã¹«Ê½ÖĞµÄÖ¸Êı
+    float viscosity = 0.03f;        // Õ³¶È
 }
 
-// 3Dæ‹‰æ ¼æœ—æ—¥æ–¹æ³•ç›¸å…³å‚æ•°
+// 3DÀ­¸ñÀÊÈÕ·½·¨Ïà¹Ø²ÎÊı
 namespace Lagrangian3dPara
 {
-    // ç¼©æ”¾ç³»æ•°
+    // Ëõ·ÅÏµÊı
     float scale = 1.2;
     
-    // æµä½“å—åˆå§‹é…ç½®
+    // Á÷Ìå¿é³õÊ¼ÅäÖÃ
     std::vector<FluidBlock> fluidBlocks = {
         {
             glm::vec3(0.05, 0.05, 0.3), glm::vec3(0.45, 0.45, 0.7), glm::vec3(0.0, 0.0, -1.0), 0.02f
@@ -124,31 +124,31 @@ namespace Lagrangian3dPara
         }   
     };
     
-    // æ±‚è§£å™¨è®¾ç½®
-    float dt = 0.002;               // æ—¶é—´æ­¥é•¿
-    int substep = 1;                // å­æ­¥æ•°
-    float maxVelocity = 10;         // æœ€å¤§å…è®¸é€Ÿåº¦
-    float velocityAttenuation = 0.7; // ç¢°æ’åçš„é€Ÿåº¦è¡°å‡ç³»æ•°
-    float eps = 1e-5;               // ä¸€ä¸ªå¾ˆå°çš„è·ç¦»ï¼Œç”¨äºè¾¹ç•Œå¤„ç†
+    // Çó½âÆ÷ÉèÖÃ
+    float dt = 0.002;               // Ê±¼ä²½³¤
+    int substep = 1;                // ×Ó²½Êı
+    float maxVelocity = 10;         // ×î´óÔÊĞíËÙ¶È
+    float velocityAttenuation = 0.7; // Åö×²ºóµÄËÙ¶ÈË¥¼õÏµÊı
+    float eps = 1e-5;               // Ò»¸öºÜĞ¡µÄ¾àÀë£¬ÓÃÓÚ±ß½ç´¦Àí
 
-    // ç²’å­ç³»ç»Ÿå‚æ•°
-    float supportRadius = 0.04;      // æ”¯æŒåŠå¾„
-    float particleRadius = 0.01;     // ç²’å­åŠå¾„
-    float particleDiameter = particleRadius * 2.0;  // ç²’å­ç›´å¾„
+    // Á£×ÓÏµÍ³²ÎÊı
+    float supportRadius = 0.04;      // Ö§³Ö°ë¾¶
+    float particleRadius = 0.01;     // Á£×Ó°ë¾¶
+    float particleDiameter = particleRadius * 2.0;  // Á£×ÓÖ±¾¶
 
-    float gravityX = 0.0f;          // xè½´é‡åŠ›
-    float gravityY = 0.0f;          // yè½´é‡åŠ›
-    float gravityZ = 9.8f;          // zè½´é‡åŠ›
+    float gravityX = 0.0f;          // xÖáÖØÁ¦
+    float gravityY = 0.0f;          // yÖáÖØÁ¦
+    float gravityZ = 9.8f;          // zÖáÖØÁ¦
 
-    float density = 1000.0f;        // å¯†åº¦
-    float stiffness = 20.0f;        // åˆšåº¦
-    float exponent = 7.0f;          // å‹åŠ›æŒ‡æ•°
-    float viscosity = 8e-5f;        // ç²˜åº¦
+    float density = 1000.0f;        // ÃÜ¶È
+    float stiffness = 20.0f;        // ¸Õ¶È
+    float exponent = 7.0f;          // Ñ¹Á¦Ö¸Êı
+    float viscosity = 8e-5f;        // Õ³¶È
 }
 
-// å­˜å‚¨ç³»ç»Ÿçš„æ‰€æœ‰ç»„ä»¶
+// ´æ´¢ÏµÍ³µÄËùÓĞ×é¼ş
 std::vector<Glb::Component *> methodComponents;
 
-// èµ„æºè·¯å¾„
+// ×ÊÔ´Â·¾¶
 std::string shaderPath = "../../../../code/resources/shaders";
 std::string picturePath = "../../../../code/resources/pictures";
