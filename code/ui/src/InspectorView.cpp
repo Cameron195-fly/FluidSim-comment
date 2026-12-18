@@ -141,6 +141,24 @@ namespace FluidSimulation
 				ImGui::Separator();
 				ImGui::Spacing();
 
+				// 喷泉发射器参数：修改后立即生效，无需 Rerun
+				ImGui::Text("Fountain (emitter):");
+				ImGui::PushItemWidth(200);
+				ImGui::Checkbox("Enable", &Lagrangian2dPara::fountain.enable);
+				ImGui::SliderFloat("Jet speed", &Lagrangian2dPara::fountain.speed, 1.0f, 12.0f);
+				ImGui::SliderFloat("Emit rate", &Lagrangian2dPara::fountain.rate, 100.0f, 2000.0f);
+				ImGui::SliderFloat("Nozzle width", &Lagrangian2dPara::fountain.width, 0.02f, 0.30f);
+				ImGui::SliderFloat("Nozzle y", &Lagrangian2dPara::fountain.position.y, -0.99f, -0.50f);
+				ImGui::SliderFloat("Spread", &Lagrangian2dPara::fountain.spread, 0.0f, 0.60f);
+				ImGui::PopItemWidth();
+				ImGui::PushItemWidth(150);
+				ImGui::InputScalar("Max particles", ImGuiDataType_S32, &Lagrangian2dPara::fountain.maxParticleNum, &intStep, NULL);
+				ImGui::PopItemWidth();
+
+				ImGui::Spacing();
+				ImGui::Separator();
+				ImGui::Spacing();
+
 				ImGui::Text("Physical Parameters:");
 				ImGui::PushItemWidth(200);
 				ImGui::SliderFloat("Gravity.X", &Lagrangian2dPara::gravityX, -20.0f, 20.0f);
@@ -264,6 +282,23 @@ namespace FluidSimulation
 				}
 
 				ImGui::Text("note: Please rerun after setting");
+
+				ImGui::Spacing();
+				ImGui::Separator();
+				ImGui::Spacing();
+
+				// 3D 喷泉发射器参数：修改后立即生效，无需 Rerun
+				ImGui::Text("Fountain (emitter):");
+				ImGui::PushItemWidth(200);
+				ImGui::Checkbox("Enable", &Lagrangian3dPara::fountain.enable);
+				ImGui::SliderFloat("Jet speed", &Lagrangian3dPara::fountain.speed, 0.5f, 10.0f);
+				ImGui::SliderFloat("Emit rate", &Lagrangian3dPara::fountain.rate, 100.0f, 3000.0f);
+				ImGui::SliderFloat("Nozzle radius", &Lagrangian3dPara::fountain.radius, 0.005f, 0.100f);
+				ImGui::SliderFloat("Spread", &Lagrangian3dPara::fountain.spread, 0.0f, 0.40f);
+				ImGui::PopItemWidth();
+				ImGui::PushItemWidth(150);
+				ImGui::InputScalar("Max particles", ImGuiDataType_S32, &Lagrangian3dPara::fountain.maxParticleNum, &intStep, NULL);
+				ImGui::PopItemWidth();
 
 				ImGui::Spacing();
 				ImGui::Separator();

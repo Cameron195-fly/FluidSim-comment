@@ -80,18 +80,21 @@ namespace Eulerian3dPara
 namespace Lagrangian2dPara
 {
     // 缩放系数
-    float scale = 2;
+    float scale = 1.4f;
 
-    // 流体块初始配置
+    // 流体块初始配置：喷泉水池（容器底部的一薄层水）
     std::vector<FluidBlock> fluidBlocks = {
         {   // 左下角坐标             // 右上角坐标           // 初始速度              // 粒子间距
-            glm::vec2(-0.4f, -0.4f), glm::vec2(0.4f, 0.4f), glm::vec2(0.0f, 0.0f), 0.02f
+            glm::vec2(-0.96f, -0.99f), glm::vec2(0.96f, -0.95f), glm::vec2(0.0f, 0.0f), 0.02f
         }
     };
 
+    // 喷泉发射器配置：在容器底部中央向上持续喷出流体
+    FountainSource fountain;
+
     // 求解器设置
-    float dt = 0.0016;              // 时间步长
-    int substep = 1;                // 子步数
+    float dt = 0.0012;              // 时间步长（SPH 稳定性要求：dt 越小越稳定）
+    int substep = 4;                // 每个渲染帧内的子步数
     float maxVelocity = 10;         // 最大允许速度
     float velocityAttenuation = 0.7; // 碰撞后的速度衰减系数
     float eps = 1e-5;               // 一个很小的距离，用于边界处理，防止粒子穿过边界
@@ -101,10 +104,11 @@ namespace Lagrangian2dPara
     float particleRadius = 0.01;     // 粒子的半径
     float particleDiameter = particleRadius * 2.0;  // 粒子直径
     float gravityX = 0.0f;          // x轴上的加速度
-    float gravityY = 9.8f;          // y轴上的加速度
-    float density = 1000.0f;        // 流体密度
-    float stiffness = 70.0f;        // 刚度
-    float exponent = 7.0f;          // 压力计算公式中的指数
+    float gravityY = 9.8f;          // y轴上的加速度（向下的重力大小）
+    float density = 1000.0f;        // 流体静止密度
+    float stiffness = 100.0f;       // 刚度（越大越不可压）
+    float exponent = 7.0f;          // Tait 方程的压力指数（本实现使用线性状态方程，
+                                    // 该参数保留给"非线性状态方程"对比实验使用）
     float viscosity = 0.03f;        // 粘度
 }
 
@@ -112,21 +116,21 @@ namespace Lagrangian2dPara
 namespace Lagrangian3dPara
 {
     // 缩放系数
-    float scale = 1.2;
+    float scale = 1.2f;
     
-    // 流体块初始配置
+    // 流体块初始配置：喷泉水池（容器中间的一块薄水层，z 方向占 2 层粒子）
     std::vector<FluidBlock> fluidBlocks = {
         {
-            glm::vec3(0.05, 0.05, 0.3), glm::vec3(0.45, 0.45, 0.7), glm::vec3(0.0, 0.0, -1.0), 0.02f
-        },
-        {
-            glm::vec3(0.45, 0.45, 0.3), glm::vec3(0.85, 0.85, 0.7), glm::vec3(0.0, 0.0, -1.0), 0.02f
-        }   
+            glm::vec3(0.2f, 0.2f, 0.0f), glm::vec3(0.8f, 0.8f, 0.05f), glm::vec3(0.0f, 0.0f, 0.0f), 0.02f
+        }
     };
+
+    // 3D 喷泉发射器配置：在水池中央向上（+z 方向）持续喷出流体
+    FountainSource3d fountain;
     
     // 求解器设置
     float dt = 0.002;               // 时间步长
-    int substep = 1;                // 子步数
+    int substep = 2;                // 子步数
     float maxVelocity = 10;         // 最大允许速度
     float velocityAttenuation = 0.7; // 碰撞后的速度衰减系数
     float eps = 1e-5;               // 一个很小的距离，用于边界处理
@@ -138,12 +142,12 @@ namespace Lagrangian3dPara
 
     float gravityX = 0.0f;          // x轴重力
     float gravityY = 0.0f;          // y轴重力
-    float gravityZ = 9.8f;          // z轴重力
+    float gravityZ = 9.8f;          // z轴重力大小（向下，求解器里取 -gravityZ，+z 朝上）
 
     float density = 1000.0f;        // 密度
-    float stiffness = 20.0f;        // 刚度
-    float exponent = 7.0f;          // 压力指数
-    float viscosity = 8e-5f;        // 粘度
+    float stiffness = 50.0f;        // 刚度（越大越不可压）
+    float exponent = 7.0f;          // 压力指数（保留给非线性状态方程对比实验）
+    float viscosity = 1e-4f;        // 粘度
 }
 
 // 存储系统的所有组件

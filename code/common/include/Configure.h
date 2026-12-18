@@ -141,8 +141,23 @@ namespace Lagrangian2dPara
         float particleSpace = 0.02f;
     };
 
+    /**
+     * 喷泉发射器结构体
+     * 描述"在什么位置、以多大速度、以多快的速率向上喷出流体"
+     */
+    struct FountainSource {
+        bool enable = true;                            // 是否启用发射器
+        glm::vec2 position = glm::vec2(0.0f, -0.93f);  // 喷口位置（与流体块坐标同量纲，内部会乘以 scale）
+        float width = 0.05f;                           // 喷口宽度（粒子在该宽度内随机分布）
+        float speed = 6.0f;                            // 喷出速度大小
+        float spread = 0.15f;                          // 喷射角散布（弧度，0 表示完全竖直）
+        float rate = 750.0f;                           // 每秒生成的粒子数
+        int maxParticleNum = 1800;                     // 粒子总数上限（超过后回收水池底部的粒子）
+    };
+
     extern float scale;
     extern std::vector<FluidBlock> fluidBlocks;
+    extern FountainSource fountain;
 
     extern float dt;
     extern int substep;
@@ -178,8 +193,24 @@ namespace Lagrangian3dPara
         float particleSpace = 0.02f;
     };
 
+    /**
+     * 3D 喷泉发射器结构体
+     * 三维场景里容器是 [0,1]^3，相机以 +z 为屏幕上方，
+     * 所以"向上喷出"就是沿 +z 方向发射粒子。
+     */
+    struct FountainSource3d {
+        bool enable = true;                             // 是否启用发射器
+        glm::vec3 position = glm::vec3(0.5f, 0.5f, 0.08f); // 喷口位置（与流体块坐标同量纲，内部会乘以 scale）
+        float radius = 0.040f;                          // 喷口半径（粒子在该圆盘内随机分布）
+        float speed = 4.0f;                             // 喷出速度大小（沿 +z 方向）
+        float spread = 0.08f;                           // 喷射角散布（弧度，0 表示完全竖直）
+        float rate = 1600.0f;                           // 每秒生成的粒子数
+        int maxParticleNum = 6000;                      // 粒子总数上限（超过后回收水池底部的粒子）
+    };
+
     extern float scale;
     extern std::vector<FluidBlock> fluidBlocks;
+    extern FountainSource3d fountain;
 
 
     extern float dt;
