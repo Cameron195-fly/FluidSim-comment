@@ -1,3 +1,9 @@
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#include <io.h>
+#endif
+
 #include "Configure.h"
 
 // 系统配置参数
@@ -156,3 +162,51 @@ std::vector<Glb::Component *> methodComponents;
 // 资源路径
 std::string shaderPath = "../../../../code/resources/shaders";
 std::string picturePath = "../../../../code/resources/pictures";
+
+#ifdef _WIN32
+static bool resourceFileExists(const std::string &path)
+{
+    return _access(path.c_str(), 0) == 0;
+}
+
+static bool resolveResourcePaths()
+{
+    char exePath[MAX_PATH] = { 0 };
+    DWORD length = GetModuleFileNameA(NULL, exePath, MAX_PATH);
+    if (length == 0 || length >= MAX_PATH)
+        return false;
+
+    std::string dir(exePath, length);
+    size_t slash = dir.find_last_of("\\/");
+    if (slash == std::string::npos)
+        return false;
+    dir = dir.substr(0, slash);
+
+    for (int level = 0; level < 10; level++)
+    {
+        const std::string shaders = dir + "/code/resources/shaders";
+        if (resourceFileExists(shaders + "/DrawParticles2d.vert"))
+        {
+            shaderPath = shaders;
+            picturePath = dir + "/code/resources/pictures";
+            return true;
+        }
+
+        const std::string localShaders = dir + "/resources/shaders";
+        if (resourceFileExists(localShaders + "/DrawParticles2d.vert"))
+        {
+            shaderPath = localShaders;
+            picturePath = dir + "/resources/pictures";
+            return true;
+        }
+
+        size_t pos = dir.find_last_of("\\/");
+        if (pos == std::string::npos)
+            break;
+        dir = dir.substr(0, pos);
+    }
+    return false;
+}
+
+static const bool g_resourcePathsResolved = resolveResourcePaths();
+#endif

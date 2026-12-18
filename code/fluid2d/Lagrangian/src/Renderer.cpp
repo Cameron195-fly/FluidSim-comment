@@ -88,7 +88,7 @@ namespace FluidSimulation
             glEnableVertexAttribArray(0);
 
             // …Ë÷√√‹∂» Ù–‘
-            glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, sizeof(ParticleInfo2d), (void*)offsetof(ParticleInfo2d, density));
+            glVertexAttribPointer(1, 1, GL_FLOAT, GL_FALSE, sizeof(ParticleInfo2d), (void*)offsetof(ParticleInfo2d, density));
             glEnableVertexAttribArray(1);
 
             glBindVertexArray(0);
