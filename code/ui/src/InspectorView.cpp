@@ -7,6 +7,89 @@
 
 namespace FluidSimulation
 {
+    static void reloadSceneAfterPreset(GLFWwindow *window, const char *logMessage)
+    {
+        if (Manager::getInstance().getMethod() == NULL)
+            return;
+        glfwMakeContextCurrent(window);
+        Manager::getInstance().getMethod()->init();
+        simulating = false;
+        Manager::getInstance().getSceneView()->texture = -1;
+        Glb::Logger::getInstance().addLog(logMessage);
+    }
+
+    // ---------- 2D 场景预设：仅修改初始场景数据，不修改 SPH 算法 ----------
+    static void set2dFountainPreset()
+    {
+        Lagrangian2dPara::scale = 1.4f;
+        Lagrangian2dPara::fluidBlocks = {
+            { glm::vec2(-0.96f, -0.99f), glm::vec2(0.96f, -0.95f), glm::vec2(0.0f), 0.02f }
+        };
+        Lagrangian2dPara::fountain.enable = true;
+        Lagrangian2dPara::fountain.position = glm::vec2(0.0f, -0.93f);
+        Lagrangian2dPara::fountain.width = 0.05f;
+        Lagrangian2dPara::fountain.speed = 6.0f;
+        Lagrangian2dPara::fountain.spread = 0.15f;
+        Lagrangian2dPara::fountain.rate = 750.0f;
+        Lagrangian2dPara::fountain.maxParticleNum = 1800;
+    }
+
+    static void set2dStaticPreset()
+    {
+        Lagrangian2dPara::scale = 1.4f;
+        Lagrangian2dPara::fluidBlocks = {
+            { glm::vec2(-0.30f, -0.99f), glm::vec2(0.30f, 0.15f), glm::vec2(0.0f), 0.02f }
+        };
+        Lagrangian2dPara::fountain.enable = false;
+        Lagrangian2dPara::fountain.maxParticleNum = 6000;
+    }
+
+    static void set2dDamPreset()
+    {
+        Lagrangian2dPara::scale = 1.4f;
+        Lagrangian2dPara::fluidBlocks = {
+            { glm::vec2(-0.96f, -0.99f), glm::vec2(-0.25f, 0.15f), glm::vec2(0.0f), 0.02f }
+        };
+        Lagrangian2dPara::fountain.enable = false;
+        Lagrangian2dPara::fountain.maxParticleNum = 6000;
+    }
+
+    // ---------- 3D 场景预设：仅修改初始场景数据，不修改 SPH 算法 ----------
+    static void set3dFountainPreset()
+    {
+        Lagrangian3dPara::scale = 1.2f;
+        Lagrangian3dPara::fluidBlocks = {
+            { glm::vec3(0.2f, 0.2f, 0.0f), glm::vec3(0.8f, 0.8f, 0.05f), glm::vec3(0.0f), 0.02f }
+        };
+        Lagrangian3dPara::fountain.enable = true;
+        Lagrangian3dPara::fountain.position = glm::vec3(0.5f, 0.5f, 0.08f);
+        Lagrangian3dPara::fountain.radius = 0.040f;
+        Lagrangian3dPara::fountain.speed = 4.0f;
+        Lagrangian3dPara::fountain.spread = 0.08f;
+        Lagrangian3dPara::fountain.rate = 1600.0f;
+        Lagrangian3dPara::fountain.maxParticleNum = 6000;
+    }
+
+    static void set3dStaticPreset()
+    {
+        Lagrangian3dPara::scale = 1.2f;
+        Lagrangian3dPara::fluidBlocks = {
+            { glm::vec3(0.30f, 0.30f, 0.0f), glm::vec3(0.70f, 0.70f, 0.25f), glm::vec3(0.0f), 0.025f }
+        };
+        Lagrangian3dPara::fountain.enable = false;
+        Lagrangian3dPara::fountain.maxParticleNum = 8000;
+    }
+
+    static void set3dDamPreset()
+    {
+        Lagrangian3dPara::scale = 1.2f;
+        Lagrangian3dPara::fluidBlocks = {
+            { glm::vec3(0.20f, 0.20f, 0.0f), glm::vec3(0.50f, 0.80f, 0.30f), glm::vec3(0.0f), 0.03f }
+        };
+        Lagrangian3dPara::fountain.enable = false;
+        Lagrangian3dPara::fountain.maxParticleNum = 6000;
+    }
+
 	/**
 	 * 默认构造函数
 	 */
@@ -136,6 +219,13 @@ namespace FluidSimulation
 				}
 
 				ImGui::Text("note: Please rerun after setting");
+
+				ImGui::Text("Scene presets:");
+				if (ImGui::Button("Fountain")) { set2dFountainPreset(); reloadSceneAfterPreset(window, "2D fountain preset loaded."); }
+				ImGui::SameLine();
+				if (ImGui::Button("Static")) { set2dStaticPreset(); reloadSceneAfterPreset(window, "2D static column preset loaded."); }
+				ImGui::SameLine();
+				if (ImGui::Button("Dam break")) { set2dDamPreset(); reloadSceneAfterPreset(window, "2D dam break preset loaded."); }
 
 				ImGui::Spacing();
 				ImGui::Separator();
@@ -282,6 +372,13 @@ namespace FluidSimulation
 				}
 
 				ImGui::Text("note: Please rerun after setting");
+
+				ImGui::Text("Scene presets:");
+				if (ImGui::Button("Fountain")) { set3dFountainPreset(); reloadSceneAfterPreset(window, "3D fountain preset loaded."); }
+				ImGui::SameLine();
+				if (ImGui::Button("Static")) { set3dStaticPreset(); reloadSceneAfterPreset(window, "3D static block preset loaded."); }
+				ImGui::SameLine();
+				if (ImGui::Button("Dam break")) { set3dDamPreset(); reloadSceneAfterPreset(window, "3D dam break preset loaded."); }
 
 				ImGui::Spacing();
 				ImGui::Separator();
