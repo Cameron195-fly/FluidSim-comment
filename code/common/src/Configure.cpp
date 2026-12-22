@@ -136,7 +136,10 @@ namespace Lagrangian3dPara
 
     // 3D 喷泉发射器配置：在水池中央向上（+z 方向）持续喷出流体
     FountainSource3d fountain;
-    
+
+    // 默认使用带光照的球体 impostor 渲染（B 类 bonus，可在 Inspector 切回原始点精灵）
+    int renderMode = 1;
+
     // 求解器设置
     float dt = 0.002;               // 时间步长
     int substep = 2;                // 子步数

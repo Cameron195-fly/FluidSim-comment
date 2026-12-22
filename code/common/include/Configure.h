@@ -215,6 +215,8 @@ namespace Lagrangian3dPara
     extern std::vector<FluidBlock> fluidBlocks;
     extern FountainSource3d fountain;
 
+    // 渲染模式：0 = 原始点精灵；1 = 带光照的球体 impostor（B 类 bonus）
+    extern int renderMode;
 
     extern float dt;
     extern int substep;

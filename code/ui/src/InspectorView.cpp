@@ -412,6 +412,15 @@ namespace FluidSimulation
 				ImGui::Separator();
 				ImGui::Spacing();
 
+				ImGui::Text("Renderer:");
+				ImGui::PushItemWidth(200);
+				ImGui::Combo("3D render", &Lagrangian3dPara::renderMode, "Points\0Lit spheres\0");
+				ImGui::PopItemWidth();
+
+				ImGui::Spacing();
+				ImGui::Separator();
+				ImGui::Spacing();
+
 				ImGui::Text("Solver:");
 				ImGui::SliderFloat("Delta Time", &Lagrangian3dPara::dt, 0.0f, 0.005f, "%.5f");
 				ImGui::PushItemWidth(150);

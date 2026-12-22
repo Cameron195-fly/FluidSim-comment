@@ -17,33 +17,34 @@ namespace FluidSimulation
 {
     namespace Lagrangian3d
     {
-        // À­¸ñÀÊÈÕ·¨Á÷ÌåäÖÈ¾Æ÷Àà
-        // ¸ºÔğ½«ÈıÎ¬Á£×ÓÏµÍ³¿ÉÊÓ»¯
+        // æ‹‰æ ¼æœ—æ—¥æ³•æµä½“æ¸²æŸ“å™¨ç±»
+        // è´Ÿè´£å°†ä¸‰ç»´ç²’å­ç³»ç»Ÿå¯è§†åŒ–
         class Renderer
         {
         public:
             Renderer(){};
 
-            void init();                          // ³õÊ¼»¯äÖÈ¾Æ÷
-            GLuint getRenderedTexture();          // »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
-            void draw(ParticleSystem3d &ps);      // »æÖÆÁ£×ÓÏµÍ³
+            void init();                          // åˆå§‹åŒ–æ¸²æŸ“å™¨
+            GLuint getRenderedTexture();          // è·å–æ¸²æŸ“ç»“æœçš„çº¹ç†ID
+            void draw(ParticleSystem3d &ps);      // ç»˜åˆ¶ç²’å­ç³»ç»Ÿ
 
         private:
-            void MakeVertexArrays();              // ´´½¨¶¥µãÊı×é
+            void MakeVertexArrays();              // åˆ›å»ºé¡¶ç‚¹æ•°ç»„
 
         private:
-            // ×ÅÉ«Æ÷ºÍÈİÆ÷
-            Glb::Shader *shader = nullptr;        // ×ÅÉ«Æ÷³ÌĞò
-            Glb::Container *container = nullptr;   // ÈİÆ÷¶ÔÏó
+            // ç€è‰²å™¨å’Œå®¹å™¨
+            Glb::Shader *shader = nullptr;        // ç‚¹ç²¾çµç€è‰²å™¨
+            Glb::Shader *sphereShader = nullptr;  // å¸¦å…‰ç…§çš„çƒä½“ impostor ç€è‰²å™¨
+            Glb::Container *container = nullptr;   // å®¹å™¨å¯¹è±¡
 
-            // OpenGLäÖÈ¾¶ÔÏó
-            GLuint FBO = 0;                       // Ö¡»º³å¶ÔÏó
-            GLuint RBO = 0;                       // äÖÈ¾»º³å¶ÔÏó
-            GLuint VAO = 0;                       // ¶¥µãÊı×é¶ÔÏó
-            GLuint VBO = 0;                       // ¶¥µã»º³å¶ÔÏó
-            GLuint textureID = 0;                 // äÖÈ¾ÎÆÀíID
+            // OpenGLæ¸²æŸ“å¯¹è±¡
+            GLuint FBO = 0;                       // å¸§ç¼“å†²å¯¹è±¡
+            GLuint RBO = 0;                       // æ¸²æŸ“ç¼“å†²å¯¹è±¡
+            GLuint VAO = 0;                       // é¡¶ç‚¹æ•°ç»„å¯¹è±¡
+            GLuint VBO = 0;                       // é¡¶ç‚¹ç¼“å†²å¯¹è±¡
+            GLuint textureID = 0;                 // æ¸²æŸ“çº¹ç†ID
 
-            int32_t particleNum = 0;              // Á£×ÓÊıÁ¿
+            int32_t particleNum = 0;              // ç²’å­æ•°é‡
         };
     }
 }
