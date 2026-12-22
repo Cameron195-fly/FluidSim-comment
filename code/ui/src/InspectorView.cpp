@@ -414,7 +414,7 @@ namespace FluidSimulation
 
 				ImGui::Text("Renderer:");
 				ImGui::PushItemWidth(200);
-				ImGui::Combo("3D render", &Lagrangian3dPara::renderMode, "Points\0Lit spheres\0");
+				ImGui::Combo("3D render", &Lagrangian3dPara::renderMode, "Points\0Lit spheres\0Screen-space fluid\0");
 				ImGui::PopItemWidth();
 
 				ImGui::Spacing();
