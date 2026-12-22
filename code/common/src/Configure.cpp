@@ -98,6 +98,9 @@ namespace Lagrangian2dPara
     // 喷泉发射器配置：在容器底部中央向上持续喷出流体
     FountainSource fountain;
 
+    // 默认使用 metaball 屏幕空间流体渲染（B 类 bonus，可在 Inspector 切回原始粒子）
+    int renderMode = 1;
+
     // 求解器设置
     float dt = 0.0012;              // 时间步长（SPH 稳定性要求：dt 越小越稳定）
     int substep = 4;                // 每个渲染帧内的子步数

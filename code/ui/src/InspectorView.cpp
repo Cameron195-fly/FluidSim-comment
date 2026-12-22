@@ -264,6 +264,15 @@ namespace FluidSimulation
 				ImGui::Separator();
 				ImGui::Spacing();
 
+				ImGui::Text("Renderer:");
+				ImGui::PushItemWidth(200);
+				ImGui::Combo("2D render", &Lagrangian2dPara::renderMode, "Particles\0Metaballs\0");
+				ImGui::PopItemWidth();
+
+				ImGui::Spacing();
+				ImGui::Separator();
+				ImGui::Spacing();
+
 				ImGui::Text("Solver:");
 				ImGui::SliderFloat("Delta Time", &Lagrangian2dPara::dt, 0.0f, 0.003f, "%.5f");
 				ImGui::PushItemWidth(150);

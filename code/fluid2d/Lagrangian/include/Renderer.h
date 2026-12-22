@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #ifndef __LAGRANGIAN_2D_RENDERER_H__
 #define __LAGRANGIAN_2D_RENDERER_H__
 
@@ -18,29 +18,40 @@ namespace FluidSimulation
 {
     namespace Lagrangian2d
     {
-        // À­¸ñÀÊÈÕ·¨Á÷ÌåäÖÈ¾Æ÷Àà
-        // ¸ºÔğ½«Á£×ÓÏµÍ³¿ÉÊÓ»¯
+        // æ‹‰æ ¼æœ—æ—¥æ³•æµä½“æ¸²æŸ“å™¨ç±»
+        // è´Ÿè´£å°†ç²’å­ç³»ç»Ÿå¯è§†åŒ–
         class Renderer
         {
         public:
             Renderer();
 
-            int32_t init();                                // ³õÊ¼»¯äÖÈ¾Æ÷
-            void draw(ParticleSystem2d& ps);               // »æÖÆÁ£×ÓÏµÍ³
-            GLuint getRenderedTexture();                   // »ñÈ¡äÖÈ¾½á¹ûµÄÎÆÀíID
+            int32_t init();                                // åˆå§‹åŒ–æ¸²æŸ“å™¨
+            void draw(ParticleSystem2d& ps);               // ç»˜åˆ¶ç²’å­ç³»ç»Ÿ
+            GLuint getRenderedTexture();                   // è·å–æ¸²æŸ“ç»“æœçš„çº¹ç†ID
 
         private:
-            Glb::Shader *shader = nullptr;                 // ×ÅÉ«Æ÷³ÌĞò
+            void drawPoints(ParticleSystem2d &ps);         // åŸå§‹å½©è‰²ç²’å­æ¸²æŸ“
+            void drawMetaballs(ParticleSystem2d &ps);      // å±å¹•ç©ºé—´ metaball æ¸²æŸ“
+            void drawFullscreen();                         // ç»˜åˆ¶å…¨å±ä¸‰è§’å½¢
 
-            GLuint VAO = 0;                                // ¶¥µãÊı×é¶ÔÏó
-            GLuint positionVBO = 0;                        // Î»ÖÃ¶¥µã»º³å¶ÔÏó
-            GLuint densityVBO = 0;                         // ÃÜ¶È¶¥µã»º³å¶ÔÏó
+        private:
+            Glb::Shader *shader = nullptr;                 // ç²’å­ç€è‰²å™¨
+            Glb::Shader *fieldShader = nullptr;            // metaball å¯†åº¦åœºç€è‰²å™¨
+            Glb::Shader *blurShader = nullptr;             // å¯åˆ†ç¦»é«˜æ–¯æ¨¡ç³Šç€è‰²å™¨
+            Glb::Shader *compositeShader = nullptr;        // æ³•çº¿/é«˜å…‰åˆæˆç€è‰²å™¨
 
-            GLuint FBO = 0;                                // Ö¡»º³å¶ÔÏó
-            GLuint textureID = 0;                          // äÖÈ¾ÎÆÀíID
-            GLuint RBO = 0;                                // äÖÈ¾»º³å¶ÔÏó
+            GLuint VAO = 0;                                // ç²’å­é¡¶ç‚¹æ•°ç»„å¯¹è±¡
+            GLuint positionVBO = 0;                        // ä½ç½®é¡¶ç‚¹ç¼“å†²å¯¹è±¡
+            GLuint densityVBO = 0;                         // å¯†åº¦é¡¶ç‚¹ç¼“å†²å¯¹è±¡ï¼ˆä¿ç•™ï¼‰
+            GLuint fullscreenVAO = 0;                      // å…¨å±ä¸‰è§’å½¢ç©º VAO
 
-            size_t particleNum = 0;                        // Á£×ÓÊıÁ¿
+            GLuint FBO = 0;                                // æœ€ç»ˆè¾“å‡ºå¸§ç¼“å†²
+            GLuint textureID = 0;                          // æœ€ç»ˆè¾“å‡ºçº¹ç†ID
+            GLuint RBO = 0;                                // æœ€ç»ˆè¾“å‡ºæ¸²æŸ“ç¼“å†²
+            GLuint fieldFBO[2] = { 0, 0 };                 // å¯†åº¦åœº ping-pong FBO
+            GLuint fieldTex[2] = { 0, 0 };                 // å¯†åº¦åœº RGBA16F çº¹ç†
+
+            size_t particleNum = 0;                        // ç²’å­æ•°é‡
         };
     }
 }
