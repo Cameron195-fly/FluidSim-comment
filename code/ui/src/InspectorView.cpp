@@ -73,21 +73,23 @@ namespace FluidSimulation
     static void set3dStaticPreset()
     {
         Lagrangian3dPara::scale = 1.2f;
+        // 中心小水块：下落/对称坍塌，与左侧高水墙的 dam break 明显区分。
         Lagrangian3dPara::fluidBlocks = {
-            { glm::vec3(0.30f, 0.30f, 0.0f), glm::vec3(0.70f, 0.70f, 0.25f), glm::vec3(0.0f), 0.025f }
+            { glm::vec3(0.35f, 0.35f, 0.0f), glm::vec3(0.65f, 0.65f, 0.25f), glm::vec3(0.0f), 0.025f }
         };
         Lagrangian3dPara::fountain.enable = false;
-        Lagrangian3dPara::fountain.maxParticleNum = 8000;
+        Lagrangian3dPara::fountain.maxParticleNum = 6000;
     }
 
     static void set3dDamPreset()
     {
         Lagrangian3dPara::scale = 1.2f;
+        // 左侧高水墙：向右倒塌，形成明显区别于 Static 小水块的 dam break。
         Lagrangian3dPara::fluidBlocks = {
-            { glm::vec3(0.20f, 0.20f, 0.0f), glm::vec3(0.50f, 0.80f, 0.30f), glm::vec3(0.0f), 0.03f }
+            { glm::vec3(0.10f, 0.20f, 0.0f), glm::vec3(0.50f, 0.80f, 0.60f), glm::vec3(0.0f), 0.035f }
         };
         Lagrangian3dPara::fountain.enable = false;
-        Lagrangian3dPara::fountain.maxParticleNum = 6000;
+        Lagrangian3dPara::fountain.maxParticleNum = 8000;
     }
 
 	/**
