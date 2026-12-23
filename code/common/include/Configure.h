@@ -159,7 +159,7 @@ namespace Lagrangian2dPara
     extern std::vector<FluidBlock> fluidBlocks;
     extern FountainSource fountain;
 
-    // 渲染模式：0 = 原始彩色粒子；1 = metaball 屏幕空间流体（B 类 bonus）
+    // 渲染模式：0 = 原始彩色粒子；1 = 白底 metaball；2 = 屏幕空间流体（B 类 bonus）
     extern int renderMode;
 
     extern float dt;

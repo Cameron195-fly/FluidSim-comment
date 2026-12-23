@@ -266,7 +266,7 @@ namespace FluidSimulation
 
 				ImGui::Text("Renderer:");
 				ImGui::PushItemWidth(200);
-				ImGui::Combo("2D render", &Lagrangian2dPara::renderMode, "Particles\0Metaballs\0");
+				ImGui::Combo("2D render", &Lagrangian2dPara::renderMode, "Particles\0Metaballs\0Screen-space fluid\0");
 				ImGui::PopItemWidth();
 
 				ImGui::Spacing();

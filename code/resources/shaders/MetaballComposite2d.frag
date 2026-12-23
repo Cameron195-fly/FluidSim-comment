@@ -6,7 +6,7 @@ uniform float texelSize;
 in vec2 uv;
 out vec4 FragColor;
 
-// 密度等值面 + 由密度梯度构造的法线 + Phong 高光。
+// 密度等值面 + 由密度梯度构造的法线 + Phong 高光（Stage 3 白底 metaball 版本）。
 void main()
 {
     float f = texture(field, uv).r;

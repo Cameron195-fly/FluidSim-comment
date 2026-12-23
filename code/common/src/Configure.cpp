@@ -99,7 +99,7 @@ namespace Lagrangian2dPara
     FountainSource fountain;
 
     // 默认使用 metaball 屏幕空间流体渲染（B 类 bonus，可在 Inspector 切回原始粒子）
-    int renderMode = 1;
+    int renderMode = 2;
 
     // 求解器设置
     float dt = 0.0012;              // 时间步长（SPH 稳定性要求：dt 越小越稳定）

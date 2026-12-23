@@ -6,8 +6,8 @@
 
 // 2D 拉格朗日渲染器：
 //   renderMode == 0：原始彩色粒子（便于观察粒子层面的密度/速度场）；
-//   renderMode == 1：屏幕空间 metaball 流体（B 类 bonus）。把粒子光栅化为密度场，
-//                    做可分离高斯模糊后，用密度等值面、梯度和 Phong 高光合成水体质感。
+//   renderMode == 1：屏幕空间 metaball 流体（Stage 3 版本，白底 + 单轮模糊 + Phong 高光）；
+//   renderMode == 2：屏幕空间流体（Stage 6 版本，深灰网格背景 + 4 轮模糊 + 折射/菲涅尔/环境反射）。
 
 namespace FluidSimulation
 {
@@ -40,6 +40,12 @@ namespace FluidSimulation
             compositeShader = new Glb::Shader();
             compositeShader->buildFromFile(shaderPath + "/FullscreenQuad.vert",
                                            shaderPath + "/MetaballComposite2d.frag");
+            fluidCompositeShader = new Glb::Shader();
+            fluidCompositeShader->buildFromFile(shaderPath + "/FullscreenQuad.vert",
+                                                shaderPath + "/Fluid2dComposite.frag");
+            backgroundShader = new Glb::Shader();
+            backgroundShader->buildFromFile(shaderPath + "/FullscreenQuad.vert",
+                                            shaderPath + "/Fluid2dBackground.frag");
 
             // 生成粒子 VAO / VBO
             glGenVertexArrays(1, &VAO);
@@ -92,6 +98,17 @@ namespace FluidSimulation
             }
             glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
+            // 背景纹理：先渲染背景（网格 + 容器边框），再复制到该纹理供折射采样
+            glGenTextures(1, &bgTex);
+            glBindTexture(GL_TEXTURE_2D, bgTex);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, imageWidth, imageHeight, 0,
+                         GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+            glBindTexture(GL_TEXTURE_2D, 0);
+
             // 设置视口大小
             glViewport(0, 0, imageWidth, imageHeight);
 
@@ -125,7 +142,7 @@ namespace FluidSimulation
             glBindFramebuffer(GL_FRAMEBUFFER, 0);
         }
 
-        // metaball 渲染：粒子 → 密度场 → 高斯模糊 → 等值面/法线/高光合成
+        // Stage 3 白底 metaball 渲染：密度场 → 单轮高斯模糊 → 等值面/法线/Phong 高光合成
         void Renderer::drawMetaballs(ParticleSystem2d &ps)
         {
             // 1) 粒子光栅化到密度场：加法混合的圆形软核
@@ -167,7 +184,7 @@ namespace FluidSimulation
             blurShader->setVec2("direction", glm::vec2(0.0f, 1.0f));
             drawFullscreen();
 
-            // 4) 合成到最终纹理：阈值等值面 + 密度配色 + 梯度法线高光
+            // 4) 合成到最终纹理：白底 + 阈值等值面 + 密度配色 + 梯度法线高光
             glBindFramebuffer(GL_FRAMEBUFFER, FBO);
             glViewport(0, 0, imageWidth, imageHeight);
             glDisable(GL_DEPTH_TEST);
@@ -179,7 +196,94 @@ namespace FluidSimulation
             compositeShader->setInt("field", 0);
             compositeShader->setFloat("texelSize", 1.0f / (float)imageWidth);
             drawFullscreen();
+            compositeShader->unUse();
 
+            glBindTexture(GL_TEXTURE_2D, 0);
+            glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        }
+
+        // Stage 6 屏幕空间流体：背景 → 密度场 → 4 轮模糊 → 等值面/法线/折射/高光合成
+        void Renderer::drawScreenSpaceFluid(ParticleSystem2d &ps)
+        {
+            // 0) 先画背景（网格 + 容器边框），并复制到 bgTex 供折射采样
+            glBindFramebuffer(GL_FRAMEBUFFER, FBO);
+            glViewport(0, 0, imageWidth, imageHeight);
+            glDisable(GL_DEPTH_TEST);
+            glClearColor(0.18f, 0.20f, 0.23f, 1.0f);
+            glClear(GL_COLOR_BUFFER_BIT);
+            backgroundShader->use();
+            drawFullscreen();
+            backgroundShader->unUse();
+
+            glReadBuffer(GL_COLOR_ATTACHMENT0);
+            glBindTexture(GL_TEXTURE_2D, bgTex);
+            glCopyTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 0, 0, imageWidth, imageHeight);
+            glBindTexture(GL_TEXTURE_2D, 0);
+
+            // 1) 粒子光栅化到密度场：加法混合的圆形软核
+            glBindFramebuffer(GL_FRAMEBUFFER, fieldFBO[0]);
+            glViewport(0, 0, imageWidth, imageHeight);
+            glDisable(GL_DEPTH_TEST);
+            glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+            glClear(GL_COLOR_BUFFER_BIT);
+
+            glEnable(GL_BLEND);
+            glBlendFunc(GL_ONE, GL_ONE);
+            glEnable(GL_PROGRAM_POINT_SIZE);
+            glBindVertexArray(VAO);
+            fieldShader->use();
+            fieldShader->setFloat("scale", ps.scale);
+            fieldShader->setFloat("pointSize", 19.0f);
+            glDrawArrays(GL_POINTS, 0, particleNum);
+            glBindVertexArray(0);
+            glDisable(GL_BLEND);
+            glDisable(GL_PROGRAM_POINT_SIZE);
+
+            // 2) 可分离高斯模糊：4 轮（与 3D Stage 5 一致，进一步平滑水面）
+            glViewport(0, 0, imageWidth, imageHeight);
+            glDisable(GL_DEPTH_TEST);
+            blurShader->use();
+            blurShader->setInt("field", 0);
+            for (int pass = 0; pass < 4; pass++)
+            {
+                glBindFramebuffer(GL_FRAMEBUFFER, fieldFBO[1]);
+                glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                glClear(GL_COLOR_BUFFER_BIT);
+                glActiveTexture(GL_TEXTURE0);
+                glBindTexture(GL_TEXTURE_2D, fieldTex[0]);
+                blurShader->setVec2("direction", glm::vec2(1.0f, 0.0f));
+                drawFullscreen();
+
+                glBindFramebuffer(GL_FRAMEBUFFER, fieldFBO[0]);
+                glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+                glClear(GL_COLOR_BUFFER_BIT);
+                glBindTexture(GL_TEXTURE_2D, fieldTex[1]);
+                blurShader->setVec2("direction", glm::vec2(0.0f, 1.0f));
+                drawFullscreen();
+            }
+            blurShader->unUse();
+
+            // 3) 合成到最终纹理：阈值等值面 + 密度配色 + 梯度法线 + 背景折射 + 菲涅尔/环境反射/高光
+            glBindFramebuffer(GL_FRAMEBUFFER, FBO);
+            glViewport(0, 0, imageWidth, imageHeight);
+            glDisable(GL_DEPTH_TEST);
+            glClearColor(0.18f, 0.20f, 0.23f, 1.0f);
+            glClear(GL_COLOR_BUFFER_BIT);
+
+            fluidCompositeShader->use();
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, fieldTex[0]);
+            glActiveTexture(GL_TEXTURE1);
+            glBindTexture(GL_TEXTURE_2D, bgTex);
+            fluidCompositeShader->setInt("field", 0);
+            fluidCompositeShader->setInt("background", 1);
+            fluidCompositeShader->setFloat("texelSize", 1.0f / (float)imageWidth);
+            drawFullscreen();
+            fluidCompositeShader->unUse();
+
+            glActiveTexture(GL_TEXTURE1);
+            glBindTexture(GL_TEXTURE_2D, 0);
+            glActiveTexture(GL_TEXTURE0);
             glBindTexture(GL_TEXTURE_2D, 0);
             glBindFramebuffer(GL_FRAMEBUFFER, 0);
         }
@@ -204,7 +308,9 @@ namespace FluidSimulation
 
             particleNum = ps.particles.size();
 
-            if (Lagrangian2dPara::renderMode == 1)
+            if (Lagrangian2dPara::renderMode == 2)
+                drawScreenSpaceFluid(ps);
+            else if (Lagrangian2dPara::renderMode == 1)
                 drawMetaballs(ps);
             else
                 drawPoints(ps);
